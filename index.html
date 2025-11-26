@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Administración</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #28a745;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .question-card {
+            background-color: #e9ecef;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .question-card p {
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 5px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        .option-label:hover {
+            background-color: #d1d8df;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+        }
+        .correct {
+            background-color: #c8e6c9 !important;
+            border: 1px solid #28a745;
+        }
+        .incorrect {
+            background-color: #f8d7da !important;
+            border: 1px solid #dc3545;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2em;
+            display: none;
+        }
+        #results h2 {
+            color: #007bff;
+        }
+        #score-display {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #dc3545;
+            margin-top: 10px;
+        }
+        .correct-answer-text {
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .module-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .module-btn {
+            width: 48%;
+        }
+        .module-info {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #28a745;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Simulador de Administración 📚</h1>
+    
+    <div class="progress-bar">
+        <div class="progress" id="progress-bar"></div>
+    </div>
+    
+    <div class="module-info" id="module-info">Módulo 1 de 7</div>
+    
+    <form id="quiz-form">
+        <!-- Módulo 1: Preguntas 1-20 -->
+        <div class="module" id="module-1">
+            <h2 class="section-title">Sección 1 (Preguntas 1 - 20)</h2>
+            
+            <!-- Pregunta 1 -->
+            <div class="question-card" data-correct-option="b">
+                <p>1. ¿Qué asegura la función de organización en una institución?</p>
+                <label class="option-label"><input type="radio" name="q1" value="a"> a. Que los gerentes no tengan necesidad de delegar tareas.</label>
+                <label class="option-label"><input type="radio" name="q1" value="b"> b. Que cada miembro sepa qué debe hacer, cómo hacerlo y bajo la supervisión de quién*</label>
+                <label class="option-label"><input type="radio" name="q1" value="c"> c. Que la empresa únicamente establezca un presupuesto anual.</label>
+                <label class="option-label"><input type="radio" name="q1" value="d"> d. Que los trabajadores actúen de manera improvisada y autónoma.</label>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="question-card" data-correct-option="a">
+                <p>2. ¿Qué se logra al asignar tareas y responsabilidades de manera clara?</p>
+                <label class="option-label"><input type="radio" name="q2" value="a"> a. Evitar duplicidad de esfuerzos y asegurar que cada empleado sepa qué debe hacer.*</label>
+                <label class="option-label"><input type="radio" name="q2" value="b"> b. Que las metas organizacionales sean irrelevantes.</label>
+                <label class="option-label"><input type="radio" name="q2" value="c"> c. Reducción de la productividad en los equipos.</label>
+                <label class="option-label"><input type="radio" name="q2" value="d"> d. Mayor confusión sobre las funciones del puesto.</label>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="question-card" data-correct-option="c">
+                <p>3. ¿Cuál es el principal propósito del reclutamiento externo en la gestión del talento humano?</p>
+                <label class="option-label"><input type="radio" name="q3" value="a"> a. Limitar el ingreso de nuevos empleados para proteger al personal interno.</label>
+                <label class="option-label"><input type="radio" name="q3" value="b"> b. Evitar el uso de plataformas digitales y redes sociales en la búsqueda de talento.</label>
+                <label class="option-label"><input type="radio" name="q3" value="c"> c. Incorporar candidatos nuevos y calificados provenientes de fuera de la organización.*</label>
+                <label class="option-label"><input type="radio" name="q3" value="d"> d. Reemplazar completamente a los empleados actuales por nuevos aspirantes.</label>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="question-card" data-correct-option="c">
+                <p>4. ¿Cuál es el papel de la inversión en el desarrollo del personal dentro de la estrategia empresarial?</p>
+                <label class="option-label"><input type="radio" name="q4" value="a"> a. Limitar la creatividad individual para evitar errores en los procesos.</label>
+                <label class="option-label"><input type="radio" name="q4" value="b"> b. Reducir los costos de producción y eliminar puestos redundantes.</label>
+                <label class="option-label"><input type="radio" name="q4" value="c"> c. Fortalecer la posición competitiva de la empresa frente al mercado.*</label>
+                <label class="option-label"><input type="radio" name="q4" value="d"> d. Mantener el control jerárquico y disciplinario dentro de la organización.</label>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="question-card" data-correct-option="d">
+                <p>5. ¿Cuál de las siguientes situaciones ejemplifica mejor la planeación normativa?</p>
+                <label class="option-label"><input type="radio" name="q5" value="a"> a. Una compañía decide abrir nuevas sucursales en dos años.</label>
+                <label class="option-label"><input type="radio" name="q5" value="b"> b. Una empresa diseña un plan de emergencia frente a fallos en el suministro eléctrico.</label>
+                <label class="option-label"><input type="radio" name="q5" value="c"> c. Una universidad analiza diferentes escenarios de empleo para los próximos 20 años.</label>
+                <label class="option-label"><input type="radio" name="q5" value="d"> d. Un ministerio establece políticas y reglamentos que regulan la educación a nivel nacional.*</label>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="question-card" data-correct-option="c">
+                <p>6. La planeación prospectiva se caracteriza por:</p>
+                <label class="option-label"><input type="radio" name="q6" value="a"> a. Ajustar los recursos actuales en un departamento específico.</label>
+                <label class="option-label"><input type="radio" name="q6" value="b"> b. Formular únicamente políticas jurídicas de cumplimiento obligatorio.</label>
+                <label class="option-label"><input type="radio" name="q6" value="c"> c. Diseñar estrategias flexibles considerando escenarios alternativos de futuro.*</label>
+                <label class="option-label"><input type="radio" name="q6" value="d"> d. Elaborar un plan inmediato para responder a necesidades actuales.</label>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="question-card" data-correct-option="d">
+                <p>7. ¿Qué diferencia a una organización de una agrupación espontánea?</p>
+                <label class="option-label"><input type="radio" name="q7" value="a"> a. Que no depende de personas sino de tecnología avanzada.</label>
+                <label class="option-label"><input type="radio" name="q7" value="b"> b. Que se conforma únicamente por intereses económicos.</label>
+                <label class="option-label"><input type="radio" name="q7" value="c"> c. Que funciona sin necesidad de objetivos claros.</label>
+                <label class="option-label"><input type="radio" name="q7" value="d"> d. Que surge de estructuras planificadas con un propósito definido.*</label>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="question-card" data-correct-option="c">
+                <p>8. ¿Cuál de los siguientes aspectos caracteriza mejor a la dirección?</p>
+                <label class="option-label"><input type="radio" name="q8" value="a"> a. Se limita a dar órdenes estrictas y supervisar a los empleados.</label>
+                <label class="option-label"><input type="radio" name="q8" value="b"> b. Se centra en elaborar presupuestos y establecer estrategias.</label>
+                <label class="option-label"><input type="radio" name="q8" value="c"> c. Se enfoca en trabajar con y a través de las personas, motivando y comunicando*</label>
+                <label class="option-label"><input type="radio" name="q8" value="d"> d. Consiste en asignar recursos materiales y financieros.</label>
+            </div>
+
+            <!-- Pregunta 9 -->
+            <div class="question-card" data-correct-option="d">
+                <p>9. En el ámbito empresarial, la planeación contribuye principalmente a:</p>
+                <label class="option-label"><input type="radio" name="q9" value="a"> a. Evitar la identificación de riesgos y oportunidades.</label>
+                <label class="option-label"><input type="radio" name="q9" value="b"> b. Aumentar la dependencia de recursos externos.</label>
+                <label class="option-label"><input type="radio" name="q9" value="c"> c. Reforzar la improvisación para enfrentar la incertidumbre.</label>
+                <label class="option-label"><input type="radio" name="q9" value="d"> d. Coordinar esfuerzos hacia objetivos comunes y reducir errores.*</label>
+            </div>
+
+            <!-- Pregunta 10 -->
+            <div class="question-card" data-correct-option="c">
+                <p>10. El diseño organizacional puede entenderse como:</p>
+                <label class="option-label"><input type="radio" name="q10" value="a"> a. Un proceso orientado únicamente a la contratación de personal.</label>
+                <label class="option-label"><input type="radio" name="q10" value="b"> b. Un conjunto de normas legales que regulan el funcionamiento de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q10" value="c"> c. El plano de cómo se dividen tareas, se coordinan funciones y fluye la comunicación en una organización*</label>
+                <label class="option-label"><input type="radio" name="q10" value="d"> d. Una estrategia exclusiva para reducir costos financieros.</label>
+            </div>
+
+            <!-- Pregunta 11 -->
+            <div class="question-card" data-correct-option="c">
+                <p>11. ¿Cuál es la principal ventaja de dividir las labores en una organización?</p>
+                <label class="option-label"><input type="radio" name="q11" value="a"> a. Evitar que las actividades se fraccionen en partes pequeñas.</label>
+                <label class="option-label"><input type="radio" name="q11" value="b"> b. Incrementar la duplicidad de esfuerzos.</label>
+                <label class="option-label"><input type="radio" name="q11" value="c"> c. Permitir mayor eficiencia, especialización y claridad en los procesos*</label>
+                <label class="option-label"><input type="radio" name="q11" value="d"> d. Aumentar la improvisación en las tareas.</label>
+            </div>
+
+            <!-- Pregunta 12 -->
+            <div class="question-card" data-correct-option="c">
+                <p>12. ¿Qué tipo de decisiones toman los gerentes de nivel más alto según el documento?</p>
+                <label class="option-label"><input type="radio" name="q12" value="a"> a. Diseño de puestos y supervisión directa.</label>
+                <label class="option-label"><input type="radio" name="q12" value="b"> b. Control de calidad y producción diaria.</label>
+                <label class="option-label"><input type="radio" name="q12" value="c"> c. Ubicación de fábricas y entrada a nuevos mercados.*</label>
+                <label class="option-label"><input type="radio" name="q12" value="d"> d. Aumentos salariales y disciplina.</label>
+            </div>
+
+            <!-- Pregunta 13 -->
+            <div class="question-card" data-correct-option="d">
+                <p>13. ¿Cuál de los siguientes ejemplos corresponde a la planeación contingente?</p>
+                <label class="option-label"><input type="radio" name="q13" value="a"> a. El Estado dicta lineamientos legales para la gestión pública.</label>
+                <label class="option-label"><input type="radio" name="q13" value="b"> b. Un jefe de área organiza la capacitación de personal para el próximo semestre.</label>
+                <label class="option-label"><input type="radio" name="q13" value="c"> c. Una empresa formula su visión corporativa para los próximos 20 años.</label>
+                <label class="option-label"><input type="radio" name="q13" value="d"> d. Una compañía prepara un plan de respaldo en caso de una crisis económica.*</label>
+            </div>
+
+            <!-- Pregunta 14 -->
+            <div class="question-card" data-correct-option="d">
+                <p>14. ¿Por qué el talento humano se considera el activo más valioso de una organización?</p>
+                <label class="option-label"><input type="radio" name="q14" value="a"> a. Porque permite reducir los costos operativos.</label>
+                <label class="option-label"><input type="radio" name="q14" value="b"> b. Porque obedece sin cuestionar las decisiones de la dirección.</label>
+                <label class="option-label"><input type="radio" name="q14" value="c"> c. Porque facilita el control jerárquico dentro de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q14" value="d"> d. Porque aporta creatividad, innovación y conocimiento.*</label>
+            </div>
+
+            <!-- Pregunta 15 -->
+            <div class="question-card" data-correct-option="b">
+                <p>15. ¿Cuál es considerado el recurso esencial dentro de toda organización?</p>
+                <label class="option-label"><input type="radio" name="q15" value="a"> a. La infraestructura tecnológica.</label>
+                <label class="option-label"><input type="radio" name="q15" value="b"> b. Las personas que la conforman*</label>
+                <label class="option-label"><input type="radio" name="q15" value="c"> c. Los recursos materiales disponibles</label>
+                <label class="option-label"><input type="radio" name="q15" value="d"> d. El capital financiero.</label>
+            </div>
+
+            <!-- Pregunta 16 -->
+            <div class="question-card" data-correct-option="d">
+                <p>16. ¿Cuál es el propósito de agrupar puestos de trabajo en unidades o departamentos?</p>
+                <label class="option-label"><input type="radio" name="q16" value="a"> a. Eliminar la necesidad de departamentos en la organización.</label>
+                <label class="option-label"><input type="radio" name="q16" value="b"> b. Disminuir la especialización de las funciones.</label>
+                <label class="option-label"><input type="radio" name="q16" value="c"> c. Reducir el control y la supervisión de actividades.</label>
+                <label class="option-label"><input type="radio" name="q16" value="d"> d. Facilitar el orden, la especialización y la supervisión.*</label>
+            </div>
+
+            <!-- Pregunta 17 -->
+            <div class="question-card" data-correct-option="b">
+                <p>17. El rediseño de estructuras organizacionales modernas tiene como propósito:</p>
+                <label class="option-label"><input type="radio" name="q17" value="a"> a. Eliminar la flexibilidad para priorizar la estabilidad.</label>
+                <label class="option-label"><input type="radio" name="q17" value="b"> b. Crear estructuras eficientes en el uso de recursos y capaces de adaptarse rápidamente a cambios del entorno*</label>
+                <label class="option-label"><input type="radio" name="q17" value="c"> c. Reducir la capacidad de innovación de las organizaciones.</label>
+                <label class="option-label"><input type="radio" name="q17" value="d"> d. Mantener modelos organizativos tradicionales sin modificaciones.</label>
+            </div>
+
+            <!-- Pregunta 18 -->
+            <div class="question-card" data-correct-option="d">
+                <p>18. ¿Por qué las personas son consideradas el recurso más importante en una organización?</p>
+                <label class="option-label"><input type="radio" name="q18" value="a"> a. Porque sustituyen la necesidad de estructura jerárquica.</label>
+                <label class="option-label"><input type="radio" name="q18" value="b"> b. Porque garantizan estabilidad financiera y acceso a tecnología.</label>
+                <label class="option-label"><input type="radio" name="q18" value="c"> c. Porque eliminan la importancia del propósito definido.</label>
+                <label class="option-label"><input type="radio" name="q18" value="d"> d. Porque aportan conocimientos, habilidades y creatividad para cumplir el propósito organizacional*</label>
+            </div>
+
+            <!-- Pregunta 19 -->
+            <div class="question-card" data-correct-option="b">
+                <p>19. ¿Cuál es una de las principales ventajas del reclutamiento interno dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q19" value="a"> a. Requiere más tiempo para cubrir las vacantes disponibles.</label>
+                <label class="option-label"><input type="radio" name="q19" value="b"> b. Motiva al personal mediante promociones y reduce los costos de incorporación.*</label>
+                <label class="option-label"><input type="radio" name="q19" value="c"> c. Aumenta los gastos en capacitación inicial y adaptación al puesto.</label>
+                <label class="option-label"><input type="radio" name="q19" value="d"> d. Disminuye las oportunidades de crecimiento para los empleados actuales.</label>
+            </div>
+
+            <!-- Pregunta 20 -->
+            <div class="question-card" data-correct-option="c">
+                <p>20. ¿Qué asegura la estructura deliberada en una organización?</p>
+                <label class="option-label"><input type="radio" name="q20" value="a"> a. Que las personas no requieran comunicación entre sí.</label>
+                <label class="option-label"><input type="radio" name="q20" value="b"> b. Que cada miembro trabaje de forma totalmente independiente.</label>
+                <label class="option-label"><input type="radio" name="q20" value="c"> c. Que los recursos se utilicen de manera eficiente y no haya duplicidad de funciones.*</label>
+                <label class="option-label"><input type="radio" name="q20" value="d"> d. Que no exista jerarquía ni roles establecidos.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="next-module-1">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 2: Preguntas 21-40 -->
+        <div class="module" id="module-2" style="display: none;">
+            <h2 class="section-title">Sección 2 (Preguntas 21 - 40)</h2>
+            
+            <!-- Preguntas 21-40 -->
+            <div class="question-card" data-correct-option="d">
+                <p>21. ¿Cuál de los siguientes pasos pertenece al proceso de toma de decisiones?</p>
+                <label class="option-label"><input type="radio" name="q21" value="a"> a. Definición de jerarquías.</label>
+                <label class="option-label"><input type="radio" name="q21" value="b"> b. Delegación de responsabilidades.</label>
+                <label class="option-label"><input type="radio" name="q21" value="c"> c. Asignación de recursos financieros.</label>
+                <label class="option-label"><input type="radio" name="q21" value="d"> d. Ponderación de los criterios*</label>
+            </div>
+
+            <!-- Pregunta 22 -->
+            <div class="question-card" data-correct-option="c">
+                <p>22. ¿Cuál es el propósito principal de la administración del talento humano (ATH)?</p>
+                <label class="option-label"><input type="radio" name="q22" value="a"> a. Lograr que los empleados cumplan únicamente con las tareas asignadas.</label>
+                <label class="option-label"><input type="radio" name="q22" value="b"> b. Evaluar el desempeño de los empleados para aplicar sanciones.</label>
+                <label class="option-label"><input type="radio" name="q22" value="c"> c. Contribuir eficazmente al cumplimiento de los objetivos organizacionales mientras se satisfacen las necesidades profesionales y personales del personal.*</label>
+                <label class="option-label"><input type="radio" name="q22" value="d"> d. Alcanzar los objetivos organizacionales sin considerar las necesidades del personal.</label>
+            </div>
+
+            <!-- Pregunta 23 -->
+            <div class="question-card" data-correct-option="b">
+                <p>23. ¿Cuál es la principal función del organigrama en una organización?</p>
+                <label class="option-label"><input type="radio" name="q23" value="a"> a. Sustituir la planeación estratégica de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q23" value="b"> b. Mostrar de forma visual la estructura jerárquica y las líneas de autoridad.*</label>
+                <label class="option-label"><input type="radio" name="q23" value="c"> c. Eliminar la necesidad de comunicación entre departamentos.</label>
+                <label class="option-label"><input type="radio" name="q23" value="d"> d. Controlar de manera estricta el uso de los recursos financieros.</label>
+            </div>
+
+            <!-- Pregunta 24 -->
+            <div class="question-card" data-correct-option="d">
+                <p>24. ¿Qué papel desempeña el talento humano en el fortalecimiento de la cultura organizacional?</p>
+                <label class="option-label"><input type="radio" name="q24" value="a"> a. Cumplir únicamente las normas sin involucrarse con los valores institucionales.</label>
+                <label class="option-label"><input type="radio" name="q24" value="b"> b. Mantener la distancia entre los empleados para evitar conflictos.</label>
+                <label class="option-label"><input type="radio" name="q24" value="c"> c. Priorizar los resultados sobre el bienestar y la comunicación interna.</label>
+                <label class="option-label"><input type="radio" name="q24" value="d"> d. Dar vida a la cultura organizacional mediante la identificación con los valores, la cooperación y el liderazgo participativo.*</label>
+            </div>
+
+            <!-- Pregunta 25 -->
+            <div class="question-card" data-correct-option="b">
+                <p>25. ¿Cuál es el primer paso del proceso de toma de decisiones?</p>
+                <label class="option-label"><input type="radio" name="q25" value="a"> a. Desarrollar alternativas.</label>
+                <label class="option-label"><input type="radio" name="q25" value="b"> b. Identificar el problema.*</label>
+                <label class="option-label"><input type="radio" name="q25" value="c"> c. Implementar la solución.</label>
+                <label class="option-label"><input type="radio" name="q25" value="d"> d. Evaluar la eficacia.</label>
+            </div>
+
+            <!-- Pregunta 26 -->
+            <div class="question-card" data-correct-option="d">
+                <p>26. La coordinación de tareas en una organización busca:</p>
+                <label class="option-label"><input type="radio" name="q26" value="a"> a. Reducir la comunicación entre áreas para mayor control.</label>
+                <label class="option-label"><input type="radio" name="q26" value="b"> b. Reforzar únicamente los intereses individuales.</label>
+                <label class="option-label"><input type="radio" name="q26" value="c"> c. Que cada área trabaje de manera totalmente aislada.</label>
+                <label class="option-label"><input type="radio" name="q26" value="d"> d. Integrar los esfuerzos individuales en un esfuerzo colectivo alineado a los objetivos.*</label>
+            </div>
+
+            <!-- Pregunta 27 -->
+            <div class="question-card" data-correct-option="d">
+                <p>27. ¿Por qué es esencial la toma de decisiones para los gerentes?</p>
+                <label class="option-label"><input type="radio" name="q27" value="a"> a. Porque evita errores de comunicación.</label>
+                <label class="option-label"><input type="radio" name="q27" value="b"> b. Porque determina su capacidad para delegar.</label>
+                <label class="option-label"><input type="radio" name="q27" value="c"> c. Porque facilita las relaciones laborales.</label>
+                <label class="option-label"><input type="radio" name="q27" value="d"> d. Porque constituye la esencia de la administración.*</label>
+            </div>
+
+            <!-- Pregunta 28 -->
+            <div class="question-card" data-correct-option="d">
+                <p>28. ¿Qué se busca al realizar la verificación de referencias dentro del proceso de selección?</p>
+                <label class="option-label"><input type="radio" name="q28" value="a"> a. Obtener información confidencial sobre los salarios anteriores del candidato.</label>
+                <label class="option-label"><input type="radio" name="q28" value="b"> b. Negociar las condiciones laborales con antiguos empleadores.</label>
+                <label class="option-label"><input type="radio" name="q28" value="c"> c. Predecir la permanencia futura del candidato en la empresa.</label>
+                <label class="option-label"><input type="radio" name="q28" value="d"> d. Confirmar la veracidad de la información y evaluar el desempeño previo del aspirante.*</label>
+            </div>
+
+            <!-- Pregunta 29 -->
+            <div class="question-card" data-correct-option="d">
+                <p>29. ¿Cuál es el papel del propósito definido en una organización?</p>
+                <label class="option-label"><input type="radio" name="q29" value="a"> a. Facilitar únicamente la distribución de recursos materiales.</label>
+                <label class="option-label"><input type="radio" name="q29" value="b"> b. Sustituir la necesidad de liderazgo dentro de la organización.</label>
+                <label class="option-label"><input type="radio" name="q29" value="c"> c. Permitir que los empleados trabajen sin necesidad de coordinación.</label>
+                <label class="option-label"><input type="radio" name="q29" value="d"> d. Servir como razón de ser de la entidad y orientar todas sus actividades.*</label>
+            </div>
+
+            <!-- Pregunta 30 -->
+            <div class="question-card" data-correct-option="a">
+                <p>30. ¿Qué aspecto caracteriza la racionalidad en la toma de decisiones?</p>
+                <label class="option-label"><input type="radio" name="q30" value="a"> a. Elegir alternativas lógicas y consistentes que maximicen el valor.*</label>
+                <label class="option-label"><input type="radio" name="q30" value="b"> b. Depender de experiencias pasadas.</label>
+                <label class="option-label"><input type="radio" name="q30" value="c"> c. Actuar impulsivamente sin análisis.</label>
+                <label class="option-label"><input type="radio" name="q30" value="d"> d. Basarse en emociones.</label>
+            </div>
+
+            <!-- Pregunta 31 -->
+            <div class="question-card" data-correct-option="a">
+                <p>31. ¿Cuál de las siguientes situaciones refleja mejor el concepto de eficiencia?</p>
+                <label class="option-label"><input type="radio" name="q31" value="a"> a. Una organización fabrica un producto con la misma calidad, pero reduciendo costos y tiempo de producción.*</label>
+                <label class="option-label"><input type="radio" name="q31" value="b"> b. Un equipo produce más unidades, aunque se incrementen los desperdicios y el esfuerzo humano.</label>
+                <label class="option-label"><input type="radio" name="q31" value="c"> c. Una empresa logra aumentar sus ventas sin importar el costo en recursos.</label>
+                <label class="option-label"><input type="radio" name="q31" value="d"> d. Un gerente alcanza los objetivos sin importar el tiempo ni los materiales utilizados.</label>
+            </div>
+
+            <!-- Pregunta 32 -->
+            <div class="question-card" data-correct-option="d">
+                <p>32. ¿Quiénes se encargan de definir la misión, visión y objetivos estratégicos de la organización?</p>
+                <label class="option-label"><input type="radio" name="q32" value="a"> a. Los gerentes de nivel medio.</label>
+                <label class="option-label"><input type="radio" name="q32" value="b"> b. Los gerentes de primera línea.</label>
+                <label class="option-label"><input type="radio" name="q32" value="c"> c. Los empleados no gerenciales.</label>
+                <label class="option-label"><input type="radio" name="q32" value="d"> d. Los gerentes de alto nivel.*</label>
+            </div>
+
+            <!-- Pregunta 33 -->
+            <div class="question-card" data-correct-option="b">
+                <p>33. ¿Cuál es la función principal de los gerentes dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q33" value="a"> a. Motivar únicamente a los empleados para que cumplan sus tareas</label>
+                <label class="option-label"><input type="radio" name="q33" value="b"> b. Garantizar la máxima eficiencia entre los empleados de la organización.*</label>
+                <label class="option-label"><input type="radio" name="q33" value="c"> c. Aumentar las utilidades de la empresa reduciendo gastos.</label>
+                <label class="option-label"><input type="radio" name="q33" value="d"> d. Resolver conflictos entre los empleados de manera directa.</label>
+            </div>
+
+            <!-- Pregunta 34 -->
+            <div class="question-card" data-correct-option="a">
+                <p>34. ¿Qué implica la función de control dentro de la administración?</p>
+                <label class="option-label"><input type="radio" name="q34" value="a"> a. Supervisar, comparar y corregir el desempeño laboral.*</label>
+                <label class="option-label"><input type="radio" name="q34" value="b"> b. Establecer objetivos estratégicos de largo plazo.</label>
+                <label class="option-label"><input type="radio" name="q34" value="c"> c. Motivar al personal para que alcance las metas.</label>
+                <label class="option-label"><input type="radio" name="q34" value="d"> d. Organizar los recursos humanos y materiales.</label>
+            </div>
+
+            <!-- Pregunta 35 -->
+            <div class="question-card" data-correct-option="c">
+                <p>35. ¿Cuál de los siguientes aspectos forma parte de las nuevas amenazas a la seguridad organizacional?</p>
+                <label class="option-label"><input type="radio" name="q35" value="a"> a. Consolidación de mercados locales sin riesgos.</label>
+                <label class="option-label"><input type="radio" name="q35" value="b"> b. Aumento de la confianza institucional.</label>
+                <label class="option-label"><input type="radio" name="q35" value="c"> c. Incertidumbre respecto a fuentes de energía y problemas de discriminación.*</label>
+                <label class="option-label"><input type="radio" name="q35" value="d"> d. Crecimiento económico sostenido y estable.</label>
+            </div>
+
+            <!-- Pregunta 36 -->
+            <div class="question-card" data-correct-option="a">
+                <p>36. Una de las razones por las que la planeación incrementa la eficacia en el ámbito personal es porque:</p>
+                <label class="option-label"><input type="radio" name="q36" value="a"> a. Facilita organizar actividades y priorizar tareas.*</label>
+                <label class="option-label"><input type="radio" name="q36" value="b"> b. Sustituye el esfuerzo humano por tecnología.</label>
+                <label class="option-label"><input type="radio" name="q36" value="c"> c. Elimina la necesidad de organización del tiempo.</label>
+                <label class="option-label"><input type="radio" name="q36" value="d"> d. Garantiza que todas las decisiones sean automáticas.</label>
+            </div>
+
+            <!-- Pregunta 37 -->
+            <div class="question-card" data-correct-option="b">
+                <p>37. ¿Qué se logra al asignar tareas y responsabilidades de manera clara?</p>
+                <label class="option-label"><input type="radio" name="q37" value="a"> a. Que las metas organizacionales sean irrelevantes.</label>
+                <label class="option-label"><input type="radio" name="q37" value="b"> b. Evitar duplicidad de esfuerzos y asegurar que cada empleado sepa qué debe hacer.*</label>
+                <label class="option-label"><input type="radio" name="q37" value="c"> c. Mayor confusión sobre las funciones del puesto.</label>
+                <label class="option-label"><input type="radio" name="q37" value="d"> d. Reducción de la productividad en los equipos.</label>
+            </div>
+
+            <!-- Pregunta 38 -->
+            <div class="question-card" data-correct-option="c">
+                <p>38. ¿Cuál de los siguientes ejemplos corresponde a la planeación contingente?</p>
+                <label class="option-label"><input type="radio" name="q38" value="a"> a. Una empresa formula su visión corporativa para los próximos 20 años.</label>
+                <label class="option-label"><input type="radio" name="q38" value="b"> b. El Estado dicta lineamientos legales para la gestión pública.</label>
+                <label class="option-label"><input type="radio" name="q38" value="c"> c. Una compañía prepara un plan de respaldo en caso de una crisis económica.*</label>
+                <label class="option-label"><input type="radio" name="q38" value="d"> d. Un jefe de área organiza la capacitación de personal para el próximo semestre.</label>
+            </div>
+
+            <!-- Pregunta 39 -->
+            <div class="question-card" data-correct-option="a">
+                <p>39. En el ámbito empresarial, la planeación contribuye principalmente a:</p>
+                <label class="option-label"><input type="radio" name="q39" value="a"> a. Coordinar esfuerzos hacia objetivos comunes y reducir errores.*</label>
+                <label class="option-label"><input type="radio" name="q39" value="b"> b. Aumentar la dependencia de recursos externos.</label>
+                <label class="option-label"><input type="radio" name="q39" value="c"> c. Reforzar la improvisación para enfrentar la incertidumbre.</label>
+                <label class="option-label"><input type="radio" name="q39" value="d"> d. Evitar la identificación de riesgos y oportunidades.</label>
+            </div>
+
+            <!-- Pregunta 40 -->
+            <div class="question-card" data-correct-option="a">
+                <p>40. ¿Qué característica convierte al talento humano en una ventaja competitiva sostenible?</p>
+                <label class="option-label"><input type="radio" name="q40" value="a"> a. Su singularidad, creatividad y habilidad para generar valor mediante el conocimiento y las actitudes.*</label>
+                <label class="option-label"><input type="radio" name="q40" value="b"> b. Su capacidad para ser copiado o reemplazado fácilmente por otras empresas.</label>
+                <label class="option-label"><input type="radio" name="q40" value="c"> c. Su dependencia de la tecnología y los recursos materiales.</label>
+                <label class="option-label"><input type="radio" name="q40" value="d"> d. Su bajo costo operativo dentro de la organización.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-2">Módulo Anterior</button>
+                <button type="button" class="module-btn" id="next-module-2">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 3: Preguntas 41-60 -->
+        <div class="module" id="module-3" style="display: none;">
+            <h2 class="section-title">Sección 3 (Preguntas 41 - 60)</h2>
+            
+            <!-- Pregunta 41 -->
+            <div class="question-card" data-correct-option="b">
+                <p>41. ¿Cuál de los siguientes objetivos se relaciona con la aplicación de políticas transparentes en remuneración, evaluación y promoción?</p>
+                <label class="option-label"><input type="radio" name="q41" value="a"> a. Desarrollar las capacidades del personal.</label>
+                <label class="option-label"><input type="radio" name="q41" value="b"> b. Asegurar la equidad y la justicia organizacional.*</label>
+                <label class="option-label"><input type="radio" name="q41" value="c"> c. Potenciar el desempeño y la productividad.</label>
+                <label class="option-label"><input type="radio" name="q41" value="d"> d. Garantizar el cumplimiento legal y ético.</label>
+            </div>
+
+            <!-- Pregunta 42 -->
+            <div class="question-card" data-correct-option="c">
+                <p>42. ¿Cuál es el papel de la inversión en el desarrollo del personal dentro de la estrategia empresarial?</p>
+                <label class="option-label"><input type="radio" name="q42" value="a"> a. Mantener el control jerárquico y disciplinario dentro de la organización.</label>
+                <label class="option-label"><input type="radio" name="q42" value="b"> b. Reducir los costos de producción y eliminar puestos redundantes.</label>
+                <label class="option-label"><input type="radio" name="q42" value="c"> c. Fortalecer la posición competitiva de la empresa frente al mercado.*</label>
+                <label class="option-label"><input type="radio" name="q42" value="d"> d. Limitar la creatividad individual para evitar errores en los procesos.</label>
+            </div>
+
+            <!-- Pregunta 43 -->
+            <div class="question-card" data-correct-option="c">
+                <p>43. ¿Por qué el área de talento humano se considera un puente de comunicación dentro de la organización?</p>
+                <label class="option-label"><input type="radio" name="q43" value="a"> a. Porque su única responsabilidad es comunicar los beneficios del personal.</label>
+                <label class="option-label"><input type="radio" name="q43" value="b"> b. Porque actúa como intermediario para resolver conflictos laborales mediante sanciones.</label>
+                <label class="option-label"><input type="radio" name="q43" value="c"> c. Porque garantiza que las decisiones organizacionales se apliquen con transparencia, justicia y comunicación efectiva entre la dirección y los empleados.*</label>
+                <label class="option-label"><input type="radio" name="q43" value="d"> d. Porque transmite únicamente órdenes de la dirección a los empleados.</label>
+            </div>
+
+            <!-- Pregunta 44 -->
+            <div class="question-card" data-correct-option="b">
+                <p>44. ¿Cuál es el propósito principal de la planeación de recursos humanos dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q44" value="a"> a. Contratar personal de forma improvisada para cubrir vacantes urgentes.</label>
+                <label class="option-label"><input type="radio" name="q44" value="b"> b. Prever las necesidades futuras de personal y garantizar la disponibilidad del talento adecuado en el momento oportuno.*</label>
+                <label class="option-label"><input type="radio" name="q44" value="c"> c. Evitar la rotación de empleados sin importar las condiciones laborales.</label>
+                <label class="option-label"><input type="radio" name="q44" value="d"> d. Reducir costos eliminando puestos innecesarios sin previo análisis.</label>
+            </div>
+
+            <!-- Pregunta 45 -->
+            <div class="question-card" data-correct-option="c">
+                <p>45. ¿Qué permite conocer la revisión del currículum vitae (CV) durante el proceso de selección?</p>
+                <label class="option-label"><input type="radio" name="q45" value="a"> a. La compatibilidad del candidato con el equipo de trabajo.</label>
+                <label class="option-label"><input type="radio" name="q45" value="b"> b. El nivel de compromiso emocional con la empresa.</label>
+                <label class="option-label"><input type="radio" name="q45" value="c"> c. La formación académica, experiencia laboral y referencias del postulante.*</label>
+                <label class="option-label"><input type="radio" name="q45" value="d"> d. Las preferencias personales y familiares del candidato.</label>
+            </div>
+
+            <!-- Pregunta 46 -->
+            <div class="question-card" data-correct-option="a">
+                <p>46. ¿Cuál es la función principal del talento humano frente a los constantes cambios tecnológicos y del entorno laboral?</p>
+                <label class="option-label"><input type="radio" name="q46" value="a"> a. Impulsar la adaptabilidad y sostenibilidad de la organización mediante la formación y el aprendizaje continuo.*</label>
+                <label class="option-label"><input type="radio" name="q46" value="b"> b. Sustituir la tecnología por procesos manuales para mantener la estabilidad.</label>
+                <label class="option-label"><input type="radio" name="q46" value="c"> c. Mantener las estrategias actuales sin necesidad de innovar.</label>
+                <label class="option-label"><input type="radio" name="q46" value="d"> d. Evitar la capacitación continua para reducir costos.</label>
+            </div>
+
+            <!-- Pregunta 47 -->
+            <div class="question-card" data-correct-option="c">
+                <p>47. ¿Cuál es el propósito principal de la administración del talento humano (ATH)?</p>
+                <label class="option-label"><input type="radio" name="q47" value="a"> a. Alcanzar los objetivos organizacionales sin considerar las necesidades del personal.</label>
+                <label class="option-label"><input type="radio" name="q47" value="b"> b. Lograr que los empleados cumplan únicamente con las tareas asignadas.</label>
+                <label class="option-label"><input type="radio" name="q47" value="c"> c. Contribuir eficazmente al cumplimiento de los objetivos organizacionales mientras se satisfacen las necesidades profesionales y personales del personal.*</label>
+                <label class="option-label"><input type="radio" name="q47" value="d"> d. Evaluar el desempeño de los empleados para aplicar sanciones.</label>
+            </div>
+
+            <!-- Pregunta 48 -->
+            <div class="question-card" data-correct-option="a">
+                <p>48. ¿Qué papel desempeña el talento humano en el fortalecimiento de la cultura organizacional?</p>
+                <label class="option-label"><input type="radio" name="q48" value="a"> a. Dar vida a la cultura organizacional mediante la identificación con los valores, la cooperación y el liderazgo participativo.*</label>
+                <label class="option-label"><input type="radio" name="q48" value="b"> b. Priorizar los resultados sobre el bienestar y la comunicación interna.</label>
+                <label class="option-label"><input type="radio" name="q48" value="c"> c. Mantener la distancia entre los empleados para evitar conflictos.</label>
+                <label class="option-label"><input type="radio" name="q48" value="d"> d. Cumplir únicamente las normas sin involucrarse con los valores institucionales.</label>
+            </div>
+
+            <!-- Pregunta 49 -->
+            <div class="question-card" data-correct-option="a">
+                <p>49. ¿Qué caracteriza al proceso de reclutamiento y selección dentro de la administración del talento humano?</p>
+                <label class="option-label"><input type="radio" name="q49" value="a"> a. Atraer y elegir a los candidatos más idóneos mediante la evaluación de habilidades, conocimientos y valores.*</label>
+                <label class="option-label"><input type="radio" name="q49" value="b"> b. Contratar al primer candidato disponible para cubrir rápidamente una vacante.</label>
+                <label class="option-label"><input type="radio" name="q49" value="c"> c. Promover únicamente candidatos internos sin considerar talento externo.</label>
+                <label class="option-label"><input type="radio" name="q49" value="d"> d. Centrar la evaluación solo en la experiencia laboral y no en los valores personales.</label>
+            </div>
+
+            <!-- Pregunta 50 -->
+            <div class="question-card" data-correct-option="c">
+                <p>50. ¿En cuál de las funciones administrativas se toman decisiones relacionadas con los objetivos a largo plazo?</p>
+                <label class="option-label"><input type="radio" name="q50" value="a"> a. Control</label>
+                <label class="option-label"><input type="radio" name="q50" value="b"> b. Organización</label>
+                <label class="option-label"><input type="radio" name="q50" value="c"> c. Planeación*</label>
+                <label class="option-label"><input type="radio" name="q50" value="d"> d. Dirección</label>
+            </div>
+
+            <!-- Pregunta 51 -->
+            <div class="question-card" data-correct-option="d">
+                <p>51. ¿Qué función administrativa se ocupa de definir qué tan centralizada debe ser una organización?</p>
+                <label class="option-label"><input type="radio" name="q51" value="a"> a. Planeación</label>
+                <label class="option-label"><input type="radio" name="q51" value="b"> b. Dirección</label>
+                <label class="option-label"><input type="radio" name="q51" value="c"> c. Control</label>
+                <label class="option-label"><input type="radio" name="q51" value="d"> d. Organización*</label>
+            </div>
+
+            <!-- Pregunta 52 -->
+            <div class="question-card" data-correct-option="d">
+                <p>52. ¿Qué acción sigue después de seleccionar una alternativa en el proceso de decisión?</p>
+                <label class="option-label"><input type="radio" name="q52" value="a"> a. Revisar los criterios.</label>
+                <label class="option-label"><input type="radio" name="q52" value="b"> b. Evaluar los resultados.</label>
+                <label class="option-label"><input type="radio" name="q52" value="c"> c. Desarrollar nuevas opciones.</label>
+                <label class="option-label"><input type="radio" name="q52" value="d"> d. Implementar la alternativa.*</label>
+            </div>
+
+            <!-- Pregunta 53 -->
+            <div class="question-card" data-correct-option="d">
+                <p>53. ¿Qué busca lograr la administración del talento humano al alinear las metas de la empresa con las aspiraciones de los empleados?</p>
+                <label class="option-label"><input type="radio" name="q53" value="a"> a. Asignar a los empleados las tareas más fáciles para evitar conflictos.</label>
+                <label class="option-label"><input type="radio" name="q53" value="b"> b. Mantener la estabilidad del personal sin promover su desarrollo.</label>
+                <label class="option-label"><input type="radio" name="q53" value="c"> c. Motivar únicamente a los empleados con incentivos económicos.</label>
+                <label class="option-label"><input type="radio" name="q53" value="d"> d. Asegurar que las personas adecuadas ocupen los puestos adecuados y que su desempeño impulse el éxito organizacional.*</label>
+            </div>
+
+            <!-- Pregunta 54 -->
+            <div class="question-card" data-correct-option="a">
+                <p>54. ¿Cuál de los siguientes enunciados resume mejor la idea central del tema "La toma de decisiones gerenciales"?</p>
+                <label class="option-label"><input type="radio" name="q54" value="a"> a. Todos los gerentes son esencialmente tomadores de decisiones.*</label>
+                <label class="option-label"><input type="radio" name="q54" value="b"> b. Las decisiones gerenciales solo se aplican a procesos productivos.</label>
+                <label class="option-label"><input type="radio" name="q54" value="c"> c. Solo los gerentes de alto nivel toman decisiones importantes.</label>
+                <label class="option-label"><input type="radio" name="q54" value="d"> d. Las decisiones gerenciales son exclusivas del área de recursos humanos.</label>
+            </div>
+
+            <!-- Pregunta 55 -->
+            <div class="question-card" data-correct-option="c">
+                <p>55. ¿Qué implica el paso de "evaluación de la eficacia de la decisión"?</p>
+                <label class="option-label"><input type="radio" name="q55" value="a"> a. Ponderar criterios económicos.</label>
+                <label class="option-label"><input type="radio" name="q55" value="b"> b. Analizar los recursos disponibles.</label>
+                <label class="option-label"><input type="radio" name="q55" value="c"> c. Medir si la decisión resolvió el problema.*</label>
+                <label class="option-label"><input type="radio" name="q55" value="d"> d. Redefinir la jerarquía gerencial.</label>
+            </div>
+
+            <!-- Pregunta 56 -->
+            <div class="question-card" data-correct-option="b">
+                <p>56. ¿Por qué el talento humano se considera un recurso estratégico dentro de la organización?</p>
+                <label class="option-label"><input type="radio" name="q56" value="a"> a. Porque depende exclusivamente del capital financiero de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q56" value="b"> b. Porque aporta creatividad, conocimiento, innovación y compromiso para lograr ventajas competitivas sostenibles.*</label>
+                <label class="option-label"><input type="radio" name="q56" value="c"> c. Porque reemplaza fácilmente a los recursos tecnológicos y financieros.</label>
+                <label class="option-label"><input type="radio" name="q56" value="d"> d. Porque su gestión se limita a tareas administrativas y de control.</label>
+            </div>
+
+            <!-- Pregunta 57 -->
+            <div class="question-card" data-correct-option="a">
+                <p>57. ¿Qué significa tomar decisiones bajo condiciones de certidumbre?</p>
+                <label class="option-label"><input type="radio" name="q57" value="a"> a. Que el gerente conoce todos los resultados posibles.*</label>
+                <label class="option-label"><input type="radio" name="q57" value="b"> b. Que no existen datos confiables.</label>
+                <label class="option-label"><input type="radio" name="q57" value="c"> c. Que hay un alto grado de riesgo.</label>
+                <label class="option-label"><input type="radio" name="q57" value="d"> d. Que depende de la intuición.</label>
+            </div>
+
+            <!-- Pregunta 58 -->
+            <div class="question-card" data-correct-option="c">
+                <p>58. ¿Qué tipo de decisiones implica determinar qué actividades necesitan control dentro de una empresa?</p>
+                <label class="option-label"><input type="radio" name="q58" value="a"> a. Planeación</label>
+                <label class="option-label"><input type="radio" name="q58" value="b"> b. Dirección</label>
+                <label class="option-label"><input type="radio" name="q58" value="c"> c. Control*</label>
+                <label class="option-label"><input type="radio" name="q58" value="d"> d. Organización</label>
+            </div>
+
+            <!-- Pregunta 59 -->
+            <div class="question-card" data-correct-option="c">
+                <p>59. El diseño organizacional busca principalmente:</p>
+                <label class="option-label"><input type="radio" name="q59" value="a"> a. Garantizar la rigidez de la estructura frente a cambios internos.</label>
+                <label class="option-label"><input type="radio" name="q59" value="b"> b. Asegurar que las responsabilidades no se distribuyan.</label>
+                <label class="option-label"><input type="radio" name="q59" value="c"> c. Crear o modificar la estructura para hacerla flexible y adaptada al entorno competitivo.*</label>
+                <label class="option-label"><input type="radio" name="q59" value="d"> d. Reemplazar al organigrama en todas las organizaciones.</label>
+            </div>
+
+            <!-- Pregunta 60 -->
+            <div class="question-card" data-correct-option="c">
+                <p>60. ¿Quiénes se ubican justo por encima de los empleados operativos en la pirámide organizacional?</p>
+                <label class="option-label"><input type="radio" name="q60" value="a"> a. Gerentes de nivel medio.</label>
+                <label class="option-label"><input type="radio" name="q60" value="b"> b. Directores de área.</label>
+                <label class="option-label"><input type="radio" name="q60" value="c"> c. Gerentes de primera línea*</label>
+                <label class="option-label"><input type="radio" name="q60" value="d"> d. Gerentes de alto nivel.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-3">Módulo Anterior</button>
+                <button type="button" class="module-btn" id="next-module-3">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 4: Preguntas 61-80 -->
+        <div class="module" id="module-4" style="display: none;">
+            <h2 class="section-title">Sección 4 (Preguntas 61 - 80)</h2>
+            
+            <!-- Pregunta 61 -->
+            <div class="question-card" data-correct-option="b">
+                <p>61. La característica de continuidad en la planeación implica que:</p>
+                <label class="option-label"><input type="radio" name="q61" value="a"> a. El plan es rígido y se mantiene sin modificaciones.</label>
+                <label class="option-label"><input type="radio" name="q61" value="b"> b. Se ajusta de manera constante a nuevas circunstancias.*</label>
+                <label class="option-label"><input type="radio" name="q61" value="c"> c. Debe interrumpirse cuando cambia el entorno.</label>
+                <label class="option-label"><input type="radio" name="q61" value="d"> d. No admite retroalimentación ni evaluaciones.</label>
+            </div>
+
+            <!-- Pregunta 62 -->
+            <div class="question-card" data-correct-option="b">
+                <p>62. ¿Cuál de las siguientes características NO corresponde a la planeación?</p>
+                <label class="option-label"><input type="radio" name="q62" value="a"> a. Flexibilidad</label>
+                <label class="option-label"><input type="radio" name="q62" value="b"> b. Aleatoriedad*</label>
+                <label class="option-label"><input type="radio" name="q62" value="c"> c. Carácter de futuro.</label>
+                <label class="option-label"><input type="radio" name="q62" value="d"> d. Racionalidad.</label>
+            </div>
+
+            <!-- Pregunta 63 -->
+            <div class="question-card" data-correct-option="d">
+                <p>63. ¿Cuál es la principal función de la planeación al proporcionar dirección dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q63" value="a"> a. Sustituir la necesidad de recursos materiales y humanos.</label>
+                <label class="option-label"><input type="radio" name="q63" value="b"> b. Eliminar totalmente la incertidumbre en la toma de decisiones.</label>
+                <label class="option-label"><input type="radio" name="q63" value="c"> c. Aumentar la improvisación para enfrentar cambios inesperados.</label>
+                <label class="option-label"><input type="radio" name="q63" value="d"> d. Establecer un mapa claro que oriente esfuerzos hacia metas definidas.*</label>
+            </div>
+
+            <!-- Pregunta 64 -->
+            <div class="question-card" data-correct-option="b">
+                <p>64. ¿Quiénes se encargan de definir la misión, visión y objetivos estratégicos de la organización?</p>
+                <label class="option-label"><input type="radio" name="q64" value="a"> a. Los empleados no gerenciales.</label>
+                <label class="option-label"><input type="radio" name="q64" value="b"> b. Los gerentes de alto nivel.*</label>
+                <label class="option-label"><input type="radio" name="q64" value="c"> c. Los gerentes de nivel medio.</label>
+                <label class="option-label"><input type="radio" name="q64" value="d"> d. Los gerentes de primera línea.</label>
+            </div>
+
+            <!-- Pregunta 65 -->
+            <div class="question-card" data-correct-option="b">
+                <p>65. ¿Qué aspecto es clave al decidir el número de empleados que deben reportar directamente a un gerente?</p>
+                <label class="option-label"><input type="radio" name="q65" value="a"> a. Control.</label>
+                <label class="option-label"><input type="radio" name="q65" value="b"> b. Organización*</label>
+                <label class="option-label"><input type="radio" name="q65" value="c"> c. Dirección</label>
+                <label class="option-label"><input type="radio" name="q65" value="d"> d. Planeación</label>
+            </div>
+
+            <!-- Pregunta 66 -->
+            <div class="question-card" data-correct-option="d">
+                <p>66. La planeación dentro del proceso administrativo se entiende principalmente como</p>
+                <label class="option-label"><input type="radio" name="q66" value="a"> a. Un proceso rígido que evita cambios en las metas.</label>
+                <label class="option-label"><input type="radio" name="q66" value="b"> b. Una estrategia centrada únicamente en los recursos financieros.</label>
+                <label class="option-label"><input type="radio" name="q66" value="c"> c. Un mecanismo para improvisar soluciones inmediatas.</label>
+                <label class="option-label"><input type="radio" name="q66" value="d"> d. Un ejercicio de previsión que busca anticiparse al futuro y reducir la incertidumbre.*</label>
+            </div>
+
+            <!-- Pregunta 67 -->
+            <div class="question-card" data-correct-option="d">
+                <p>67. ¿Qué se entiende por "decisión" en el contexto administrativo?</p>
+                <label class="option-label"><input type="radio" name="q67" value="a"> a. Un proceso de control y evaluación.</label>
+                <label class="option-label"><input type="radio" name="q67" value="b"> b. Un análisis de información sin elección.</label>
+                <label class="option-label"><input type="radio" name="q67" value="c"> c. Una acción repetitiva basada en normas.</label>
+                <label class="option-label"><input type="radio" name="q67" value="d"> d. Una elección entre dos o más alternativas.*</label>
+            </div>
+
+            <!-- Pregunta 68 -->
+            <div class="question-card" data-correct-option="c">
+                <p>68. ¿Cómo contribuye la planeación a minimizar el desperdicio y la redundancia?</p>
+                <label class="option-label"><input type="radio" name="q68" value="a"> a. Evitando que los recursos financieros se utilicen en proyectos de innovación.</label>
+                <label class="option-label"><input type="radio" name="q68" value="b"> b. Reemplazando completamente los procesos de control y evaluación.</label>
+                <label class="option-label"><input type="radio" name="q68" value="c"> c. Organizando de manera eficiente los recursos y evitando duplicación de esfuerzos.*</label>
+                <label class="option-label"><input type="radio" name="q68" value="d"> d. Impidiendo la coordinación entre los diferentes equipos de trabajo.</label>
+            </div>
+
+            <!-- Pregunta 69 -->
+            <div class="question-card" data-correct-option="b">
+                <p>69. ¿Cuál es el propósito principal de la planeación de recursos humanos dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q69" value="a"> a. Contratar personal de forma improvisada para cubrir vacantes urgentes.</label>
+                <label class="option-label"><input type="radio" name="q69" value="b"> b. Prever las necesidades futuras de personal y garantizar la disponibilidad del talento adecuado en el momento oportuno.*</label>
+                <label class="option-label"><input type="radio" name="q69" value="c"> c. Evitar la rotación de empleados sin importar las condiciones laborales.</label>
+                <label class="option-label"><input type="radio" name="q69" value="d"> d. Reducir costos eliminando puestos innecesarios sin previo análisis.</label>
+            </div>
+
+            <!-- Pregunta 70 -->
+            <div class="question-card" data-correct-option="d">
+                <p>70. ¿Qué caracteriza a los problemas no estructurados?</p>
+                <label class="option-label"><input type="radio" name="q70" value="a"> a. Siempre tienen un procedimiento establecido.</label>
+                <label class="option-label"><input type="radio" name="q70" value="b"> b. No requieren análisis alguno.</label>
+                <label class="option-label"><input type="radio" name="q70" value="c"> c. Pueden resolverse con políticas existentes.</label>
+                <label class="option-label"><input type="radio" name="q70" value="d"> d. Son nuevos o inusuales, con información ambigua o incompleta.*</label>
+            </div>
+
+            <!-- Pregunta 71 -->
+            <div class="question-card" data-correct-option="b">
+                <p>71. ¿Cuál es la función principal del área de talento humano dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q71" value="a"> a. Ejecutar únicamente tareas administrativas relacionadas con la nómina.</label>
+                <label class="option-label"><input type="radio" name="q71" value="b"> b. Desempeñar una función estratégica y operativa para planificar, organizar, dirigir y controlar la gestión del personal.*</label>
+                <label class="option-label"><input type="radio" name="q71" value="c"> c. Limitarse a supervisar el cumplimiento de horarios y asistencia del personal.</label>
+                <label class="option-label"><input type="radio" name="q71" value="d"> d. Mantener la estructura jerárquica sin fomentar el desarrollo del talento.</label>
+            </div>
+
+            <!-- Pregunta 72 -->
+            <div class="question-card" data-correct-option="d">
+                <p>72. ¿Cuál es la responsabilidad de los gerentes cuando los trabajadores no cumplen con sus funciones de manera satisfactoria?</p>
+                <label class="option-label"><input type="radio" name="q72" value="a"> a. Delegar toda la responsabilidad a los supervisores directos.</label>
+                <label class="option-label"><input type="radio" name="q72" value="b"> b. Reemplazar inmediatamente a los trabajadores que no cumplen con sus labores.</label>
+                <label class="option-label"><input type="radio" name="q72" value="c"> c. Ignorar los errores y enfocarse únicamente en planear nuevas metas.</label>
+                <label class="option-label"><input type="radio" name="q72" value="d"> d. Identificar las causas de las deficiencias y aplicar correctivos necesarios.*</label>
+            </div>
+
+            <!-- Pregunta 73 -->
+            <div class="question-card" data-correct-option="c">
+                <p>73. ¿Qué tipo de decisiones se relacionan con el manejo de empleados desmotivados?</p>
+                <label class="option-label"><input type="radio" name="q73" value="a"> a. Organización</label>
+                <label class="option-label"><input type="radio" name="q73" value="b"> b. Control</label>
+                <label class="option-label"><input type="radio" name="q73" value="c"> c. Dirección*</label>
+                <label class="option-label"><input type="radio" name="q73" value="d"> d. Organización</label>
+            </div>
+
+            <!-- Pregunta 74 -->
+            <div class="question-card" data-correct-option="d">
+                <p>74. ¿Cuáles son las actividades clave que realizan los gerentes según Robbins y Coulter?</p>
+                <label class="option-label"><input type="radio" name="q74" value="a"> a. Dirigir, sancionar, premiar y comunicar.</label>
+                <label class="option-label"><input type="radio" name="q74" value="b"> b. Supervisar, delegar, motivar y castigar.</label>
+                <label class="option-label"><input type="radio" name="q74" value="c"> c. Planear, improvisar, motivar y evaluar.</label>
+                <label class="option-label"><input type="radio" name="q74" value="d"> d. Planear, organizar, dirigir y controlar.*</label>
+            </div>
+
+            <!-- Pregunta 75 -->
+            <div class="question-card" data-correct-option="c">
+                <p>75. ¿Por qué el área de talento humano se considera un puente de comunicación dentro de la organización?</p>
+                <label class="option-label"><input type="radio" name="q75" value="a"> a. Porque transmite únicamente órdenes de la dirección a los empleados.</label>
+                <label class="option-label"><input type="radio" name="q75" value="b"> b. Porque actúa como intermediario para resolver conflictos laborales mediante sanciones.</label>
+                <label class="option-label"><input type="radio" name="q75" value="c"> c. Porque garantiza que las decisiones organizacionales se apliquen con transparencia, justicia y comunicación efectiva entre la dirección y los empleados.*</label>
+                <label class="option-label"><input type="radio" name="q75" value="d"> d. Porque su única responsabilidad es comunicar los beneficios del personal.</label>
+            </div>
+
+            <!-- Pregunta 76 -->
+            <div class="question-card" data-correct-option="b">
+                <p>76. ¿Qué permite conocer la revisión del currículum vitae (CV) durante el proceso de selección?</p>
+                <label class="option-label"><input type="radio" name="q76" value="a"> a. Las preferencias personales y familiares del candidato.</label>
+                <label class="option-label"><input type="radio" name="q76" value="b"> b. La formación académica, experiencia laboral y referencias del postulante.*</label>
+                <label class="option-label"><input type="radio" name="q76" value="c"> c. La compatibilidad del candidato con el equipo de trabajo.</label>
+                <label class="option-label"><input type="radio" name="q76" value="d"> d. El nivel de compromiso emocional con la empresa.</label>
+            </div>
+
+            <!-- Pregunta 77 -->
+            <div class="question-card" data-correct-option="a">
+                <p>77. ¿Cuál es la principal característica de los empleados no gerenciales?</p>
+                <label class="option-label"><input type="radio" name="q77" value="a"> a. Ejecutan tareas operativas sin necesidad de tomar decisiones estratégicas.*</label>
+                <label class="option-label"><input type="radio" name="q77" value="b"> b. Supervisan el trabajo de los jefes de producción.</label>
+                <label class="option-label"><input type="radio" name="q77" value="c"> c. Toman decisiones estratégicas de gran impacto.</label>
+                <label class="option-label"><input type="radio" name="q77" value="d"> d. Elaboran planes y programas específicos para el área.</label>
+            </div>
+
+            <!-- Pregunta 78 -->
+            <div class="question-card" data-correct-option="c">
+                <p>78. ¿Cuál de las siguientes situaciones refleja mejor el impacto del cambio tecnológico en las organizaciones?</p>
+                <label class="option-label"><input type="radio" name="q78" value="a"> a. Limitar el uso de redes sociales en todos los niveles de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q78" value="b"> b. Sustituir la innovación por procesos manuales más seguros.</label>
+                <label class="option-label"><input type="radio" name="q78" value="c"> c. Implementar centros de trabajo virtuales y horarios laborales flexibles.*</label>
+                <label class="option-label"><input type="radio" name="q78" value="d"> d. Mantener horarios rígidos y estructuras de trabajo tradicionales.</label>
+            </div>
+
+            <!-- Pregunta 79 -->
+            <div class="question-card" data-correct-option="a">
+                <p>79. ¿Cuál de las siguientes afirmaciones refleja mejor la esencia de la planeación?</p>
+                <label class="option-label"><input type="radio" name="q79" value="a"> a. Pensar antes de actuar, estableciendo un rumbo claro.*</label>
+                <label class="option-label"><input type="radio" name="q79" value="b"> b. Evitar el uso de recursos para lograr objetivos.</label>
+                <label class="option-label"><input type="radio" name="q79" value="c"> c. Sustituir las decisiones estratégicas por intuición.</label>
+                <label class="option-label"><input type="radio" name="q79" value="d"> d. Actuar primero y reflexionar después.</label>
+            </div>
+
+            <!-- Pregunta 80 -->
+            <div class="question-card" data-correct-option="a">
+                <p>80. ¿Por qué se considera preponderante el rol de los gerentes en las instituciones?</p>
+                <label class="option-label"><input type="radio" name="q80" value="a"> a. Porque poseen competencias administrativas para enfrentar desafíos y tomar decisiones en contextos complejos.*</label>
+                <label class="option-label"><input type="radio" name="q80" value="b"> b. Porque son los encargados de ejecutar únicamente órdenes de niveles superiores.</label>
+                <label class="option-label"><input type="radio" name="q80" value="c"> c. Porque su función principal es mantener la disciplina y sancionar a los empleados.</label>
+                <label class="option-label"><input type="radio" name="q80" value="d"> d. Porque supervisan exclusivamente las actividades de producción en la organización.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-4">Módulo Anterior</button>
+                <button type="button" class="module-btn" id="next-module-4">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 5: Preguntas 81-100 -->
+        <div class="module" id="module-5" style="display: none;">
+            <h2 class="section-title">Sección 5 (Preguntas 81 - 100)</h2>
+            
+            <!-- Pregunta 81 -->
+            <div class="question-card" data-correct-option="a">
+                <p>81. ¿Cuál de las siguientes opciones corresponde a una decisión programada?</p>
+                <label class="option-label"><input type="radio" name="q81" value="a"> a. Una decisión rutinaria basada en procedimientos establecidos.*</label>
+                <label class="option-label"><input type="radio" name="q81" value="b"> b. Un cambio drástico en la estructura organizacional.</label>
+                <label class="option-label"><input type="radio" name="q81" value="c"> c. Un proyecto innovador sin precedentes.</label>
+                <label class="option-label"><input type="radio" name="q81" value="d"> d. Una inversión en un mercado desconocido.</label>
+            </div>
+
+            <!-- Pregunta 82 -->
+            <div class="question-card" data-correct-option="d">
+                <p>82. ¿Por qué es importante establecer relaciones entre individuos y departamentos?</p>
+                <label class="option-label"><input type="radio" name="q82" value="a"> a. Para reducir la colaboración entre áreas.</label>
+                <label class="option-label"><input type="radio" name="q82" value="b"> b. Para que la comunicación sea fluida, se fomente la colaboración y se resuelvan conflictos.*</label>
+                <label class="option-label"><input type="radio" name="q82" value="c"> c. Para generar conflictos entre los diferentes niveles.</label>
+                <label class="option-label"><input type="radio" name="q82" value="d"> d. Para fomentar la improvisación y el aislamiento.</label>
+            </div>
+
+            <!-- Pregunta 83 -->
+            <div class="question-card" data-correct-option="c">
+                <p>83. ¿Qué responsabilidad tienen los gerentes de nivel medio dentro de la organización?</p>
+                <label class="option-label"><input type="radio" name="q83" value="a"> a. Supervisar directamente la producción de bienes y servicios.</label>
+                <label class="option-label"><input type="radio" name="q83" value="b"> b. Tomar decisiones de gran impacto para la visión y misión de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q83" value="c"> c. Administrar el trabajo de los gerentes de primera línea y servir de puente con la alta dirección.*</label>
+                <label class="option-label"><input type="radio" name="q83" value="d"> d. Representar a la organización frente a autoridades externas.</label>
+            </div>
+
+            <!-- Pregunta 84 -->
+            <div class="question-card" data-correct-option="d">
+                <p>84. ¿Cuál de las siguientes situaciones refleja mejor el concepto de eficiencia?</p>
+                <label class="option-label"><input type="radio" name="q84" value="a"> a. Un gerente alcanza los objetivos sin importar el tiempo ni los materiales utilizados.</label>
+                <label class="option-label"><input type="radio" name="q84" value="b"> b. Un equipo produce más unidades, aunque se incrementen los desperdicios y el esfuerzo humano.</label>
+                <label class="option-label"><input type="radio" name="q84" value="c"> c. Una empresa logra aumentar sus ventas sin importar el costo en recursos.</label>
+                <label class="option-label"><input type="radio" name="q84" value="d"> d. Una organización fabrica un producto con la misma calidad, pero reduciendo costos y tiempo de producción.*</label>
+            </div>
+
+            <!-- Pregunta 85 -->
+            <div class="question-card" data-correct-option="b">
+                <p>85. ¿Qué representa la administración basada en evidencias?</p>
+                <label class="option-label"><input type="radio" name="q85" value="a"> a. El rechazo de la información científica.</label>
+                <label class="option-label"><input type="radio" name="q85" value="b"> b. La aplicación sistemática de la mejor evidencia disponible para mejorar la práctica administrativa.*</label>
+                <label class="option-label"><input type="radio" name="q85" value="c"> c. La dependencia en corazonadas.</label>
+                <label class="option-label"><input type="radio" name="q85" value="d"> d. El uso de juicios personales.</label>
+            </div>
+
+            <!-- Pregunta 86 -->
+            <div class="question-card" data-correct-option="c">
+                <p>86. ¿Qué papel desempeña el talento humano en el fortalecimiento de la cultura organizacional?</p>
+                <label class="option-label"><input type="radio" name="q86" value="a"> a. Cumplir únicamente las normas sin involucrarse con los valores institucionales.</label>
+                <label class="option-label"><input type="radio" name="q86" value="b"> b. Mantener la distancia entre los empleados para evitar conflictos.</label>
+                <label class="option-label"><input type="radio" name="q86" value="c"> c. Dar vida a la cultura organizacional mediante la identificación con los valores, la cooperación y el liderazgo participativo.*</label>
+                <label class="option-label"><input type="radio" name="q86" value="d"> d. Priorizar los resultados sobre el bienestar y la comunicación interna.</label>
+            </div>
+
+            <!-- Pregunta 87 -->
+            <div class="question-card" data-correct-option="d">
+                <p>87. ¿Qué propósito tiene promover la motivación y el bienestar laboral dentro de la administración del talento humano?</p>
+                <label class="option-label"><input type="radio" name="q87" value="a"> a. Aumentar la carga de trabajo del personal.</label>
+                <label class="option-label"><input type="radio" name="q87" value="b"> b. Fomentar un ambiente de trabajo saludable, participativo y justo.*</label>
+                <label class="option-label"><input type="radio" name="q87" value="c"> c. Favorecer la competencia interna entre los empleados.</label>
+                <label class="option-label"><input type="radio" name="q87" value="d"> d. Alinear los valores de los empleados con la cultura organizacional.</label>
+            </div>
+
+            <!-- Pregunta 88 -->
+            <div class="question-card" data-correct-option="d">
+                <p>88. ¿Qué implica la función de control dentro de la administración?</p>
+                <label class="option-label"><input type="radio" name="q88" value="a"> a. Motivar al personal para que alcance las metas.</label>
+                <label class="option-label"><input type="radio" name="q88" value="b"> b. Establecer objetivos estratégicos de largo plazo.</label>
+                <label class="option-label"><input type="radio" name="q88" value="c"> c. Organizar los recursos humanos y materiales.</label>
+                <label class="option-label"><input type="radio" name="q88" value="d"> d. Supervisar, comparar y corregir el desempeño laboral.*</label>
+            </div>
+
+            <!-- Pregunta 89 -->
+            <div class="question-card" data-correct-option="a">
+                <p>89. ¿Cuál es la principal función de los gerentes de primera línea?</p>
+                <label class="option-label"><input type="radio" name="q89" value="a"> a. Supervisar y coordinar el trabajo de los empleados operativos. *</label>
+                <label class="option-label"><input type="radio" name="q89" value="b"> b. Administrar los recursos financieros de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q89" value="c"> c. Representar a la empresa frente a inversionistas.</label>
+                <label class="option-label"><input type="radio" name="q89" value="d"> d. Diseñar políticas estratégicas generales.</label>
+            </div>
+
+            <!-- Pregunta 90 -->
+            <div class="question-card" data-correct-option="b">
+                <p>90. ¿Cuál es el principal propósito de las entrevistas personales en los métodos tradicionales de selección?</p>
+                <label class="option-label"><input type="radio" name="q90" value="a"> a. Confirmar los datos laborales incluidos en el currículum.</label>
+                <label class="option-label"><input type="radio" name="q90" value="b"> b. Evaluar la motivación, expectativas, comunicación y compatibilidad del candidato con la cultura organizacional.*</label>
+                <label class="option-label"><input type="radio" name="q90" value="c"> c. Medir el rendimiento del postulante en tareas prácticas.</label>
+                <label class="option-label"><input type="radio" name="q90" value="d"> d. Realizar pruebas psicométricas y técnicas.</label>
+            </div>
+
+            <!-- Pregunta 91 -->
+            <div class="question-card" data-correct-option="b">
+                <p>91. La planeación táctica se distingue de la estratégica porque:</p>
+                <label class="option-label"><input type="radio" name="q91" value="a"> a. Se enfoca en la misión y visión a nivel global.</label>
+                <label class="option-label"><input type="radio" name="q91" value="b"> b. Traduce estrategias generales en acciones concretas de mediano plazo.*</label>
+                <label class="option-label"><input type="radio" name="q91" value="c"> c. Se limita a definir las metas a 20 años.</label>
+                <label class="option-label"><input type="radio" name="q91" value="d"> d. La realizan únicamente los gerentes generales.</label>
+            </div>
+
+            <!-- Pregunta 92 -->
+            <div class="question-card" data-correct-option="a">
+                <p>92. Un ejemplo de planeación táctica sería:</p>
+                <label class="option-label"><input type="radio" name="q92" value="a"> a. Diseñar un plan para abrir nuevas sucursales y capacitar al personal en los próximos dos años.*</label>
+                <label class="option-label"><input type="radio" name="q92" value="b"> b. Formular políticas generales que guíen a toda la empresa.</label>
+                <label class="option-label"><input type="radio" name="q92" value="c"> c. Definir la visión corporativa para los próximos 20 años.</label>
+                <label class="option-label"><input type="radio" name="q92" value="d"> d. Establecer la meta de ser líder del mercado nacional.</label>
+            </div>
+
+            <!-- Pregunta 93 -->
+            <div class="question-card" data-correct-option="d">
+                <p>93. La planeación estratégica se caracteriza principalmente por:</p>
+                <label class="option-label"><input type="radio" name="q93" value="a"> a. Transformar objetivos globales en acciones específicas de un área.</label>
+                <label class="option-label"><input type="radio" name="q93" value="b"> b. Enfocarse en decisiones inmediatas de corto plazo.</label>
+                <label class="option-label"><input type="radio" name="q93" value="c"> c. Coordinar recursos humanos en tareas operativas.</label>
+                <label class="option-label"><input type="radio" name="q93" value="d"> d. Definir misión, visión y metas globales en el largo plazo.*</label>
+            </div>
+
+            <!-- Pregunta 94 -->
+            <div class="question-card" data-correct-option="c">
+                <p>94. ¿Qué limita la racionalidad en el proceso de decisión según el documento?</p>
+                <label class="option-label"><input type="radio" name="q94" value="a"> a. Los recursos financieros de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q94" value="b"> b. La falta de intuición.</label>
+                <label class="option-label"><input type="radio" name="q94" value="c"> c. La capacidad del individuo para procesar información.*</label>
+                <label class="option-label"><input type="radio" name="q94" value="d"> d. El exceso de alternativas.</label>
+            </div>
+
+            <!-- Pregunta 95 -->
+            <div class="question-card" data-correct-option="d">
+                <p>95. ¿Cuál es el objetivo principal de la planeación en una organización?</p>
+                <label class="option-label"><input type="radio" name="q95" value="a"> a. Motivar a los trabajadores mediante incentivos económicos.</label>
+                <label class="option-label"><input type="radio" name="q95" value="b"> b. Supervisar las tareas realizadas por los empleados en tiempo real.</label>
+                <label class="option-label"><input type="radio" name="q95" value="c"> c. Ejecutar actividades sin considerar riesgos futuros.</label>
+                <label class="option-label"><input type="radio" name="q95" value="d"> d. Definir objetivos y estrategias, anticipar problemas y establecer metas claras.*</label>
+            </div>
+
+            <!-- Pregunta 96 -->
+            <div class="question-card" data-correct-option="b">
+                <p>96. ¿Cuál es una característica común a todos los niveles jerárquicos dentro de una organización según el documento?</p>
+                <label class="option-label"><input type="radio" name="q96" value="a"> a. Aplican los mismos estilos de liderazgo.</label>
+                <label class="option-label"><input type="radio" name="q96" value="b"> b. Toman decisiones que afectan el desempeño organizacional.*</label>
+                <label class="option-label"><input type="radio" name="q96" value="c"> c. Dependen únicamente de decisiones estratégicas.</label>
+                <label class="option-label"><input type="radio" name="q96" value="d"> d. No influyen en la cultura organizacional.</label>
+            </div>
+
+            <!-- Pregunta 97 -->
+            <div class="question-card" data-correct-option="b">
+                <p>97. ¿Cuál de los siguientes aspectos forma parte de las nuevas amenazas a la seguridad organizacional?</p>
+                <label class="option-label"><input type="radio" name="q97" value="a"> a. Consolidación de mercados locales sin riesgos.</label>
+                <label class="option-label"><input type="radio" name="q97" value="b"> b. Incertidumbre respecto a fuentes de energía y problemas de discriminación.*</label>
+                <label class="option-label"><input type="radio" name="q97" value="c"> c. Aumento de la confianza institucional.</label>
+                <label class="option-label"><input type="radio" name="q97" value="d"> d. Crecimiento económico sostenido y estable.</label>
+            </div>
+
+            <!-- Pregunta 98 -->
+            <div class="question-card" data-correct-option="d">
+                <p>98. ¿Cuál de los siguientes ejemplos refleja la eficacia según el texto?</p>
+                <label class="option-label"><input type="radio" name="q98" value="a"> a. Una organización reduce costos de producción, pero no alcanza las metas propuestas.</label>
+                <label class="option-label"><input type="radio" name="q98" value="b"> b. Un equipo evita desperdicios y optimiza materiales, aunque no cumple con el cliente.</label>
+                <label class="option-label"><input type="radio" name="q98" value="c"> c. Una empresa produce más con la misma cantidad de materias primas y tiempo.</label>
+                <label class="option-label"><input type="radio" name="q98" value="d"> d. Un gerente cumple un objetivo difícil, aunque requirió más esfuerzo o recursos de lo previsto.*</label>
+            </div>
+
+            <!-- Pregunta 99 -->
+            <div class="question-card" data-correct-option="d">
+                <p>99. ¿Cuál es la función principal de los gerentes dentro de una organización?</p>
+                <label class="option-label"><input type="radio" name="q99" value="a"> a. Motivar únicamente a los empleados para que cumplan sus tareas</label>
+                <label class="option-label"><input type="radio" name="q99" value="b"> b. Resolver conflictos entre los empleados de manera directa.</label>
+                <label class="option-label"><input type="radio" name="q99" value="c"> c. Aumentar las utilidades de la empresa reduciendo gastos.</label>
+                <label class="option-label"><input type="radio" name="q99" value="d"> d. Garantizar la máxima eficiencia entre los empleados de la organización.*</label>
+            </div>
+
+            <!-- Pregunta 100 -->
+            <div class="question-card" data-correct-option="a">
+                <p>100. ¿Qué elemento es fundamental en una planeación de recursos humanos efectiva?</p>
+                <label class="option-label"><input type="radio" name="q100" value="a"> a. El análisis de la oferta interna de talento y la estimación de la demanda futura de puestos y habilidades.*</label>
+                <label class="option-label"><input type="radio" name="q100" value="b"> b. La reducción de la plantilla laboral como medida de control financiero.</label>
+                <label class="option-label"><input type="radio" name="q100" value="c"> c. El aumento del número de empleados sin considerar la productividad.</label>
+                <label class="option-label"><input type="radio" name="q100" value="d"> d. La contratación de personal externo sin evaluar las capacidades internas.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-5">Módulo Anterior</button>
+                <button type="button" class="module-btn" id="next-module-5">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 6: Preguntas 101-120 -->
+        <div class="module" id="module-6" style="display: none;">
+            <h2 class="section-title">Sección 6 (Preguntas 101 - 120)</h2>
+            
+            <!-- Pregunta 101 -->
+            <div class="question-card" data-correct-option="d">
+                <p>101. ¿Cuál es el propósito principal de la etapa de capacitación y desarrollo en la gestión del talento humano?</p>
+                <label class="option-label"><input type="radio" name="q101" value="a"> a. Sustituir la experiencia laboral por estudios académicos.</label>
+                <label class="option-label"><input type="radio" name="q101" value="b"> b. Reducir la carga de trabajo mediante la automatización de procesos.</label>
+                <label class="option-label"><input type="radio" name="q101" value="c"> c. Mantener al personal ocupado en actividades de formación sin relación con su trabajo.</label>
+                <label class="option-label"><input type="radio" name="q101" value="d"> d. Fortalecer las competencias del personal y prepararlo para asumir mayores responsabilidades en el futuro.*</label>
+            </div>
+
+            <!-- Pregunta 102 -->
+            <div class="question-card" data-correct-option="b">
+                <p>102. ¿Cuál es la diferencia principal entre eficiencia y eficacia según el texto?</p>
+                <label class="option-label"><input type="radio" name="q102" value="a"> a. La eficiencia garantiza resultados, mientras que la eficacia reduce costos.</label>
+                <label class="option-label"><input type="radio" name="q102" value="b"> b. La eficiencia busca optimizar recursos, mientras que la eficacia busca cumplir objetivos.*</label>
+                <label class="option-label"><input type="radio" name="q102" value="c"> c. La eficiencia se centra en los fines y la eficacia en los medios.</label>
+                <label class="option-label"><input type="radio" name="q102" value="d"> d. La eficiencia depende de la motivación, mientras que la eficacia depende del liderazgo.</label>
+            </div>
+
+            <!-- Pregunta 103 -->
+            <div class="question-card" data-correct-option="d">
+                <p>103. ¿Cuál de los siguientes objetivos se relaciona con la aplicación de políticas transparentes en remuneración, evaluación y promoción?</p>
+                <label class="option-label"><input type="radio" name="q103" value="a"> a. Garantizar el cumplimiento legal y ético.</label>
+                <label class="option-label"><input type="radio" name="q103" value="b"> b. Potenciar el desempeño y la productividad.</label>
+                <label class="option-label"><input type="radio" name="q103" value="c"> c. Desarrollar las capacidades del personal.</label>
+                <label class="option-label"><input type="radio" name="q103" value="d"> d. Asegurar la equidad y la justicia organizacional.*</label>
+            </div>
+
+            <!-- Pregunta 104 -->
+            <div class="question-card" data-correct-option="d">
+                <p>104. Una de las razones por las que la planeación incrementa la eficacia en el ámbito personal es porque:</p>
+                <label class="option-label"><input type="radio" name="q104" value="a"> a. Garantiza que todas las decisiones sean automáticas.</label>
+                <label class="option-label"><input type="radio" name="q104" value="b"> b. Sustituye el esfuerzo humano por tecnología.</label>
+                <label class="option-label"><input type="radio" name="q104" value="c"> c. Elimina la necesidad de organización del tiempo.</label>
+                <label class="option-label"><input type="radio" name="q104" value="d"> d. Facilita organizar actividades y priorizar tareas.*</label>
+            </div>
+
+            <!-- Pregunta 105 -->
+            <div class="question-card" data-correct-option="a">
+                <p>105. ¿Qué propósito tiene la ponderación de criterios dentro del proceso de toma de decisiones?</p>
+                <label class="option-label"><input type="radio" name="q105" value="a"> a. Dar un peso relativo a cada criterio antes de comparar alternativas.*</label>
+                <label class="option-label"><input type="radio" name="q105" value="b"> b. Definir la estructura jerárquica.</label>
+                <label class="option-label"><input type="radio" name="q105" value="c"> c. Determinar la eficacia de la decisión.</label>
+                <label class="option-label"><input type="radio" name="q105" value="d"> d. Identificar el problema central.</label>
+            </div>
+
+            <!-- Pregunta 106 -->
+            <div class="question-card" data-correct-option="d">
+                <p>106. ¿Qué característica convierte al talento humano en una ventaja competitiva sostenible?</p>
+                <label class="option-label"><input type="radio" name="q106" value="a"> a. Su capacidad para ser copiado o reemplazado fácilmente por otras empresas.</label>
+                <label class="option-label"><input type="radio" name="q106" value="b"> b. Su bajo costo operativo dentro de la organización.</label>
+                <label class="option-label"><input type="radio" name="q106" value="c"> c. Su dependencia de la tecnología y los recursos materiales.</label>
+                <label class="option-label"><input type="radio" name="q106" value="d"> d. Su singularidad, creatividad y habilidad para generar valor mediante el conocimiento y las actitudes.*</label>
+            </div>
+
+            <!-- Pregunta 107 -->
+            <div class="question-card" data-correct-option="a">
+                <p>107. ¿Cuál de los siguientes objetivos busca garantizar que la organización cuente con personas competentes y comprometidas con su cultura?</p>
+                <label class="option-label"><input type="radio" name="q107" value="a"> a. Atraer y retener a los mejores talentos.*</label>
+                <label class="option-label"><input type="radio" name="q107" value="b"> b. Fortalecer la cultura organizacional.</label>
+                <label class="option-label"><input type="radio" name="q107" value="c"> c. Asegurar la equidad y la justicia organizacional.</label>
+                <label class="option-label"><input type="radio" name="q107" value="d"> d. Promover la motivación y el bienestar laboral.</label>
+            </div>
+
+            <!-- Pregunta 108 -->
+            <div class="question-card" data-correct-option="c">
+                <p>108. ¿Qué relación existe entre la toma de decisiones y la administración según el documento?</p>
+                <label class="option-label"><input type="radio" name="q108" value="a"> a. La administración es un proceso independiente de la decisión.</label>
+                <label class="option-label"><input type="radio" name="q108" value="b"> b. Las decisiones se toman después del control.</label>
+                <label class="option-label"><input type="radio" name="q108" value="c"> c. La toma de decisiones es la esencia de la administración.*</label>
+                <label class="option-label"><input type="radio" name="q108" value="d"> d. Ambas son funciones separadas sin conexión.</label>
+            </div>
+
+            <!-- Pregunta 109 -->
+            <div class="question-card" data-correct-option="d">
+                <p>109. En el ámbito empresarial, la planeación contribuye principalmente a:</p>
+                <label class="option-label"><input type="radio" name="q109" value="a"> a. Reforzar la improvisación para enfrentar la incertidumbre.</label>
+                <label class="option-label"><input type="radio" name="q109" value="b"> b. Aumentar la dependencia de recursos externos.</label>
+                <label class="option-label"><input type="radio" name="q109" value="c"> c. Evitar la identificación de riesgos y oportunidades.</label>
+                <label class="option-label"><input type="radio" name="q109" value="d"> d. Coordinar esfuerzos hacia objetivos comunes y reducir errores.*</label>
+            </div>
+
+            <!-- Pregunta 110 -->
+            <div class="question-card" data-correct-option="b">
+                <p>110. ¿Qué implica la función de control dentro de la administración?</p>
+                <label class="option-label"><input type="radio" name="q110" value="a"> a. Organizar los recursos humanos y materiales.</label>
+                <label class="option-label"><input type="radio" name="q110" value="b"> b. Supervisar, comparar y corregir el desempeño laboral.*</label>
+                <label class="option-label"><input type="radio" name="q110" value="c"> c. Motivar al personal para que alcance las metas.</label>
+                <label class="option-label"><input type="radio" name="q110" value="d"> d. Establecer objetivos estratégicos de largo plazo.</label>
+            </div>
+
+            <!-- Pregunta 111 -->
+            <div class="question-card" data-correct-option="b">
+                <p>111. ¿Cuál es el objetivo principal de la planeación en una organización?</p>
+                <label class="option-label"><input type="radio" name="q111" value="a"> a. Ejecutar actividades sin considerar riesgos futuros.</label>
+                <label class="option-label"><input type="radio" name="q111" value="b"> b. Definir objetivos y estrategias, anticipar problemas y establecer metas claras.*</label>
+                <label class="option-label"><input type="radio" name="q111" value="c"> c. Supervisar las tareas realizadas por los empleados en tiempo real.</label>
+                <label class="option-label"><input type="radio" name="q111" value="d"> d. Motivar a los trabajadores mediante incentivos económicos.</label>
+            </div>
+
+            <!-- Pregunta 112 -->
+            <div class="question-card" data-correct-option="c">
+                <p>112. El diseño organizacional puede entenderse como:</p>
+                <label class="option-label"><input type="radio" name="q112" value="a"> a. Una estrategia exclusiva para reducir costos financieros.</label>
+                <label class="option-label"><input type="radio" name="q112" value="b"> b. Un conjunto de normas legales que regulan el funcionamiento de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q112" value="c"> c. El plano de cómo se dividen tareas, se coordinan funciones y fluye la comunicación en una organización.*</label>
+                <label class="option-label"><input type="radio" name="q112" value="d"> d. Un proceso orientado únicamente a la contratación de personal.</label>
+            </div>
+
+            <!-- Pregunta 113 -->
+            <div class="question-card" data-correct-option="b">
+                <p>113. La característica de continuidad en la planeación implica que:</p>
+                <label class="option-label"><input type="radio" name="q113" value="a"> a. No admite retroalimentación ni evaluaciones.</label>
+                <label class="option-label"><input type="radio" name="q113" value="b"> b. Se ajusta de manera constante a nuevas circunstancias.*</label>
+                <label class="option-label"><input type="radio" name="q113" value="c"> c. El plan es rígido y se mantiene sin modificaciones.</label>
+                <label class="option-label"><input type="radio" name="q113" value="d"> d. Debe interrumpirse cuando cambia el entorno.</label>
+            </div>
+
+            <!-- Pregunta 114 -->
+            <div class="question-card" data-correct-option="d">
+                <p>114. ¿Cuál es una característica común a todos los niveles jerárquicos dentro de una organización según el documento?</p>
+                <label class="option-label"><input type="radio" name="q114" value="a"> a. No influyen en la cultura organizacional.</label>
+                <label class="option-label"><input type="radio" name="q114" value="b"> b. Dependen únicamente de decisiones estratégicas.</label>
+                <label class="option-label"><input type="radio" name="q114" value="c"> c. Aplican los mismos estilos de liderazgo.</label>
+                <label class="option-label"><input type="radio" name="q114" value="d"> d. Toman decisiones que afectan el desempeño organizacional.*</label>
+            </div>
+
+            <!-- Pregunta 115 -->
+            <div class="question-card" data-correct-option="c">
+                <p>115. ¿Qué se entiende por "decisión" en el contexto administrativo?</p>
+                <label class="option-label"><input type="radio" name="q115" value="a"> a. Un análisis de información sin elección.</label>
+                <label class="option-label"><input type="radio" name="q115" value="b"> b. Un proceso de control y evaluación.</label>
+                <label class="option-label"><input type="radio" name="q115" value="c"> c. Una elección entre dos o más alternativas.*</label>
+                <label class="option-label"><input type="radio" name="q115" value="d"> d. Una acción repetitiva basada en normas.</label>
+            </div>
+
+            <!-- Pregunta 116 -->
+            <div class="question-card" data-correct-option="b">
+                <p>116. ¿Cuál es el propósito de agrupar puestos de trabajo en unidades o departamentos?</p>
+                <label class="option-label"><input type="radio" name="q116" value="a"> a. Eliminar la necesidad de departamentos en la organización.</label>
+                <label class="option-label"><input type="radio" name="q116" value="b"> b. Facilitar el orden, la especialización y la supervisión.*</label>
+                <label class="option-label"><input type="radio" name="q116" value="c"> c. Disminuir la especialización de las funciones.</label>
+                <label class="option-label"><input type="radio" name="q116" value="d"> d. Reducir el control y la supervisión de actividades.</label>
+            </div>
+
+            <!-- Pregunta 117 -->
+            <div class="question-card" data-correct-option="d">
+                <p>117. ¿Qué función administrativa se ocupa de definir qué tan centralizada debe ser una organización?</p>
+                <label class="option-label"><input type="radio" name="q117" value="a"> a. Control</label>
+                <label class="option-label"><input type="radio" name="q117" value="b"> b. Planeación</label>
+                <label class="option-label"><input type="radio" name="q117" value="c"> c. Dirección</label>
+                <label class="option-label"><input type="radio" name="q117" value="d"> d. Organización*</label>
+            </div>
+
+            <!-- Pregunta 118 -->
+            <div class="question-card" data-correct-option="b">
+                <p>118. ¿Qué se logra al asignar tareas y responsabilidades de manera clara?</p>
+                <label class="option-label"><input type="radio" name="q118" value="a"> a. Reducción de la productividad en los equipos.</label>
+                <label class="option-label"><input type="radio" name="q118" value="b"> b. Evitar duplicidad de esfuerzos y asegurar que cada empleado sepa qué debe hacer.*</label>
+                <label class="option-label"><input type="radio" name="q118" value="c"> c. Mayor confusión sobre las funciones del puesto.</label>
+                <label class="option-label"><input type="radio" name="q118" value="d"> d. Que las metas organizacionales sean irrelevantes.</label>
+            </div>
+
+            <!-- Pregunta 119 -->
+            <div class="question-card" data-correct-option="a">
+                <p>119. ¿Cuál es la principal función del organigrama en una organización?</p>
+                <label class="option-label"><input type="radio" name="q119" value="a"> a. Mostrar de forma visual la estructura jerárquica y las líneas de autoridad.*</label>
+                <label class="option-label"><input type="radio" name="q119" value="b"> b. Eliminar la necesidad de comunicación entre departamentos.</label>
+                <label class="option-label"><input type="radio" name="q119" value="c"> c. Controlar de manera estricta el uso de los recursos financieros.</label>
+                <label class="option-label"><input type="radio" name="q119" value="d"> d. Sustituir la planeación estratégica de la empresa.</label>
+            </div>
+
+            <!-- Pregunta 120 -->
+            <div class="question-card" data-correct-option="d">
+                <p>120. ¿Cuál de las siguientes afirmaciones refleja mejor la esencia de la planeación?</p>
+                <label class="option-label"><input type="radio" name="q120" value="a"> a. Evitar el uso de recursos para lograr objetivos.</label>
+                <label class="option-label"><input type="radio" name="q120" value="b"> b. Actuar primero y reflexionar después.</label>
+                <label class="option-label"><input type="radio" name="q120" value="c"> c. Sustituir las decisiones estratégicas por intuición.</label>
+                <label class="option-label"><input type="radio" name="q120" value="d"> d. Pensar antes de actuar, estableciendo un rumbo claro.*</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-6">Módulo Anterior</button>
+                <button type="button" class="module-btn" id="next-module-6">Siguiente Módulo</button>
+            </div>
+        </div>
+        
+        <!-- Módulo 7: Preguntas 121-135 -->
+        <div class="module" id="module-7" style="display: none;">
+            <h2 class="section-title">Sección 7 (Preguntas 121 - 135)</h2>
+            
+            <!-- Pregunta 121 -->
+            <div class="question-card" data-correct-option="c">
+                <p>121. ¿Por qué es esencial la toma de decisiones para los gerentes?</p>
+                <label class="option-label"><input type="radio" name="q121" value="a"> a. Porque evita errores de comunicación.</label>
+                <label class="option-label"><input type="radio" name="q121" value="b"> b. Porque facilita las relaciones laborales.</label>
+                <label class="option-label"><input type="radio" name="q121" value="c"> c. Porque constituye la esencia de la administración.*</label>
+                <label class="option-label"><input type="radio" name="q121" value="d"> d. Porque determina su capacidad para delegar.</label>
+            </div>
+
+            <!-- Pregunta 122 -->
+            <div class="question-card" data-correct-option="b">
+                <p>122. ¿Cuál es la responsabilidad de los gerentes cuando los trabajadores no cumplen con sus funciones de manera satisfactoria?</p>
+                <label class="option-label"><input type="radio" name="q122" value="a"> a. Reemplazar inmediatamente a los trabajadores que no cumplen con sus labores.</label>
+                <label class="option-label"><input type="radio" name="q122" value="b"> b. Identificar las causas de las deficiencias y aplicar correctivos necesarios.*</label>
+                <label class="option-label"><input type="radio" name="q122" value="c"> c. Ignorar los errores y enfocarse únicamente en planear nuevas metas.</label>
+                <label class="option-label"><input type="radio" name="q122" value="d"> d. Delegar toda la responsabilidad a los supervisores directos.</label>
+            </div>
+
+            <!-- Pregunta 123 -->
+            <div class="question-card" data-correct-option="b">
+                <p>123. ¿Qué aspecto caracteriza la racionalidad en la toma de decisiones?</p>
+                <label class="option-label"><input type="radio" name="q123" value="a"> a. Depender de experiencias pasadas.</label>
+                <label class="option-label"><input type="radio" name="q123" value="b"> b. Elegir alternativas lógicas y consistentes que maximicen el valor.*</label>
+                <label class="option-label"><input type="radio" name="q123" value="c"> c. Basarse en emociones.</label>
+                <label class="option-label"><input type="radio" name="q123" value="d"> d. Actuar impulsivamente sin análisis.</label>
+            </div>
+
+            <!-- Pregunta 124 -->
+            <div class="question-card" data-correct-option="b">
+                <p>124. ¿Qué propósito tiene promover la motivación y el bienestar laboral dentro de la administración del talento humano?</p>
+                <label class="option-label"><input type="radio" name="q124" value="a"> a. Favorecer la competencia interna entre los empleados.</label>
+                <label class="option-label"><input type="radio" name="q124" value="b"> b. Fomentar un ambiente de trabajo saludable, participativo y justo.*</label>
+                <label class="option-label"><input type="radio" name="q124" value="c"> c. Aumentar la carga de trabajo del personal.</label>
+                <label class="option-label"><input type="radio" name="q124" value="d"> d. Alinear los valores de los empleados con la cultura organizacional.</label>
+            </div>
+
+            <!-- Pregunta 125 -->
+            <div class="question-card" data-correct-option="a">
+                <p>125. ¿Qué papel desempeña el talento humano en el fortalecimiento de la cultura organizacional?</p>
+                <label class="option-label"><input type="radio" name="q125" value="a"> a. Dar vida a la cultura organizacional mediante la identificación con los valores, la cooperación y el liderazgo participativo.*</label>
+                <label class="option-label"><input type="radio" name="q125" value="b"> b. Priorizar los resultados sobre el bienestar y la comunicación interna.</label>
+                <label class="option-label"><input type="radio" name="q125" value="c"> c. Cumplir únicamente las normas sin involucrarse con los valores institucionales.</label>
+                <label class="option-label"><input type="radio" name="q125" value="d"> d. Mantener la distancia entre los empleados para evitar conflictos.</label>
+            </div>
+
+            <!-- Pregunta 126 -->
+            <div class="question-card" data-correct-option="d">
+                <p>126. ¿Cuál de las siguientes opciones corresponde a una decisión programada?</p>
+                <label class="option-label"><input type="radio" name="q126" value="a"> a. Un proyecto innovador sin precedentes.</label>
+                <label class="option-label"><input type="radio" name="q126" value="b"> b. Una inversión en un mercado desconocido.</label>
+                <label class="option-label"><input type="radio" name="q126" value="c"> c. Un cambio drástico en la estructura organizacional.</label>
+                <label class="option-label"><input type="radio" name="q126" value="d"> d. Una decisión rutinaria basada en procedimientos establecidos.*</label>
+            </div>
+
+            <!-- Pregunta 127 -->
+            <div class="question-card" data-correct-option="c">
+                <p>127. ¿Cuál de los siguientes aspectos forma parte de las nuevas amenazas a la seguridad organizacional?</p>
+                <label class="option-label"><input type="radio" name="q127" value="a"> a. Consolidación de mercados locales sin riesgos.</label>
+                <label class="option-label"><input type="radio" name="q127" value="b"> b. Crecimiento económico sostenido y estable.</label>
+                <label class="option-label"><input type="radio" name="q127" value="c"> c. Incertidumbre respecto a fuentes de energía y problemas de discriminación.*</label>
+                <label class="option-label"><input type="radio" name="q127" value="d"> d. Aumento de la confianza institucional.</label>
+            </div>
+
+            <!-- Pregunta 128 -->
+            <div class="question-card" data-correct-option="d">
+                <p>128. ¿Por qué es importante establecer relaciones entre individuos y departamentos?</p>
+                <label class="option-label"><input type="radio" name="q128" value="a"> a. Para reducir la colaboración entre áreas.</label>
+                <label class="option-label"><input type="radio" name="q128" value="b"> b. Para fomentar la improvisación y el aislamiento.</label>
+                <label class="option-label"><input type="radio" name="q128" value="c"> c. Para generar conflictos entre los diferentes niveles.</label>
+                <label class="option-label"><input type="radio" name="q128" value="d"> d. Para que la comunicación sea fluida, se fomente la colaboración y se resuelvan conflictos.*</label>
+            </div>
+
+            <!-- Pregunta 129 -->
+            <div class="question-card" data-correct-option="a">
+                <p>129. ¿Qué limita la racionalidad en el proceso de decisión según el documento?</p>
+                <label class="option-label"><input type="radio" name="q129" value="a"> a. La capacidad del individuo para procesar información.*</label>
+                <label class="option-label"><input type="radio" name="q129" value="b"> b. La falta de intuición.</label>
+                <label class="option-label"><input type="radio" name="q129" value="c"> c. El exceso de alternativas.</label>
+                <label class="option-label"><input type="radio" name="q129" value="d"> d. Los recursos financieros de la empresa.</label>
+            </div>
+
+            <!-- Pregunta 130 -->
+            <div class="question-card" data-correct-option="c">
+                <p>130. ¿Cuál es la principal función de los gerentes de primera línea?</p>
+                <label class="option-label"><input type="radio" name="q130" value="a"> a. Administrar los recursos financieros de la empresa.</label>
+                <label class="option-label"><input type="radio" name="q130" value="b"> b. Representar a la empresa frente a inversionistas.</label>
+                <label class="option-label"><input type="radio" name="q130" value="c"> c. Supervisar y coordinar el trabajo de los empleados operativos. *</label>
+                <label class="option-label"><input type="radio" name="q130" value="d"> d. Diseñar políticas estratégicas generales.</label>
+            </div>
+
+            <!-- Pregunta 131 -->
+            <div class="question-card" data-correct-option="b">
+                <p>131. ¿Qué papel desempeña el talento humano en el fortalecimiento de la cultura organizacional?</p>
+                <label class="option-label"><input type="radio" name="q131" value="a"> a. Priorizar los resultados sobre el bienestar y la comunicación interna.</label>
+                <label class="option-label"><input type="radio" name="q131" value="b"> b. Dar vida a la cultura organizacional mediante la identificación con los valores, la cooperación y el liderazgo participativo.*</label>
+                <label class="option-label"><input type="radio" name="q131" value="c"> c. Mantener la distancia entre los empleados para evitar conflictos.</label>
+                <label class="option-label"><input type="radio" name="q131" value="d"> d. Cumplir únicamente las normas sin involucrarse con los valores institucionales.</label>
+            </div>
+
+            <!-- Pregunta 132 -->
+            <div class="question-card" data-correct-option="d">
+                <p>132. ¿En cuál de las funciones administrativas se toman decisiones relacionadas con los objetivos a largo plazo?</p>
+                <label class="option-label"><input type="radio" name="q132" value="a"> a. Dirección</label>
+                <label class="option-label"><input type="radio" name="q132" value="b"> b. Control</label>
+                <label class="option-label"><input type="radio" name="q132" value="c"> c. Organización</label>
+                <label class="option-label"><input type="radio" name="q132" value="d"> d. Planeación*</label>
+            </div>
+
+            <!-- Pregunta 133 -->
+            <div class="question-card" data-correct-option="d">
+                <p>133. El diseño organizacional busca principalmente:</p>
+                <label class="option-label"><input type="radio" name="q133" value="a"> a. Garantizar la rigidez de la estructura frente a cambios internos.</label>
+                <label class="option-label"><input type="radio" name="q133" value="b"> b. Asegurar que las responsabilidades no se distribuyan.</label>
+                <label class="option-label"><input type="radio" name="q133" value="c"> c. Reemplazar al organigrama en todas las organizaciones.</label>
+                <label class="option-label"><input type="radio" name="q133" value="d"> d. Crear o modificar la estructura para hacerla flexible y adaptada al entorno competitivo.*</label>
+            </div>
+
+            <!-- Pregunta 134 -->
+            <div class="question-card" data-correct-option="a">
+                <p>134. Un ejemplo de planeación táctica sería:</p>
+                <label class="option-label"><input type="radio" name="q134" value="a"> a. Diseñar un plan para abrir nuevas sucursales y capacitar al personal en los próximos dos años.*</label>
+                <label class="option-label"><input type="radio" name="q134" value="b"> b. Establecer la meta de ser líder del mercado nacional.</label>
+                <label class="option-label"><input type="radio" name="q134" value="c"> c. Definir la visión corporativa para los próximos 20 años.</label>
+                <label class="option-label"><input type="radio" name="q134" value="d"> d. Formular políticas generales que guíen a toda la empresa.</label>
+            </div>
+
+            <!-- Pregunta 135 -->
+            <div class="question-card" data-correct-option="a">
+                <p>135. ¿Cuáles son las actividades clave que realizan los gerentes según Robbins y Coulter?</p>
+                <label class="option-label"><input type="radio" name="q135" value="a"> a. Planear, organizar, dirigir y controlar*</label>
+                <label class="option-label"><input type="radio" name="q135" value="b"> b. Planear, improvisar, motivar y evaluar.</label>
+                <label class="option-label"><input type="radio" name="q135" value="c"> c. Supervisar, delegar, motivar y castigar.</label>
+                <label class="option-label"><input type="radio" name="q135" value="d"> d. Dirigir, sancionar, premiar y comunicar.</label>
+            </div>
+
+            <div class="module-navigation">
+                <button type="button" class="module-btn" id="prev-module-7">Módulo Anterior</button>
+                <button type="submit" class="module-btn">Finalizar y Ver Puntuación</button>
+            </div>
+        </div>
+    </form>
+
+    <div id="results">
+        <h2>Puntuación Final</h2>
+        <p>Has respondido **<span id="score-count">0</span>** preguntas correctamente de **135**.</p>
+        <p>Tu puntuación es: <span id="score-display">0%</span></p>
+    </div>
+</div>
+
+<script>
+    // Variables globales
+    let currentModule = 1;
+    const totalModules = 7;
+    
+    // Inicializar navegación de módulos
+    document.addEventListener('DOMContentLoaded', function() {
+        updateModuleInfo();
+        setupNavigation();
+    });
+    
+    // Configurar navegación entre módulos
+    function setupNavigation() {
+        // Botones de siguiente módulo
+        for (let i = 1; i <= totalModules; i++) {
+            const nextBtn = document.getElementById(`next-module-${i}`);
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    navigateToModule(i + 1);
+                });
+            }
+            
+            const prevBtn = document.getElementById(`prev-module-${i}`);
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    navigateToModule(i - 1);
+                });
+            }
+        }
+    }
+    
+    // Navegar a un módulo específico
+    function navigateToModule(moduleNumber) {
+        // Ocultar módulo actual
+        document.getElementById(`module-${currentModule}`).style.display = 'none';
+        
+        // Mostrar nuevo módulo
+        document.getElementById(`module-${moduleNumber}`).style.display = 'block';
+        
+        // Actualizar módulo actual
+        currentModule = moduleNumber;
+        
+        // Actualizar información del módulo
+        updateModuleInfo();
+        
+        // Desplazar al inicio del módulo
+        document.getElementById(`module-${moduleNumber}`).scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Actualizar información del módulo y barra de progreso
+    function updateModuleInfo() {
+        document.getElementById('module-info').textContent = `Módulo ${currentModule} de ${totalModules}`;
+        
+        // Calcular progreso
+        const progress = ((currentModule - 1) / totalModules) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+    }
+    
+    // Evaluar respuestas al enviar el formulario
+    document.getElementById('quiz-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        let score = 0;
+        const totalQuestions = 135;
+        const questions = document.querySelectorAll('.question-card');
+        
+        questions.forEach((question, index) => {
+            const questionNumber = index + 1;
+            const correctOptionValue = question.getAttribute('data-correct-option');
+            const selectedOption = document.querySelector(`input[name="q${questionNumber}"]:checked`);
+            
+            // Limpiar clases anteriores
+            const labels = question.querySelectorAll('.option-label');
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect');
+                const existingText = label.querySelector('.correct-answer-text');
+                if (existingText) {
+                    existingText.remove();
+                }
+            });
+            
+            if (selectedOption) {
+                const selectedLabel = selectedOption.closest('.option-label');
+                const isCorrect = selectedOption.value === correctOptionValue;
+                
+                if (isCorrect) {
+                    score++;
+                    selectedLabel.classList.add('correct');
+                } else {
+                    selectedLabel.classList.add('incorrect');
+                    // Identificar y marcar la opción correcta no seleccionada
+                    const correctLabel = document.querySelector(`input[name="q${questionNumber}"][value="${correctOptionValue}"]`).closest('.option-label');
+                    correctLabel.classList.add('correct');
+                    
+                    // Añadir texto "Respuesta Correcta"
+                    const correctText = document.createElement('span');
+                    correctText.classList.add('correct-answer-text');
+                    correctText.textContent = '(Respuesta Correcta)';
+                    correctLabel.appendChild(correctText);
+                }
+            } else {
+                // Si no se selecciona ninguna, solo marcar la correcta
+                const correctLabel = document.querySelector(`input[name="q${questionNumber}"][value="${correctOptionValue}"]`).closest('.option-label');
+                correctLabel.classList.add('correct');
+                const correctText = document.createElement('span');
+                correctText.classList.add('correct-answer-text');
+                correctText.textContent = '(Respuesta Correcta)';
+                correctLabel.appendChild(correctText);
+            }
+        });
+        
+        const percentage = ((score / totalQuestions) * 100).toFixed(2);
+        
+        document.getElementById('score-count').textContent = score;
+        document.getElementById('score-display').textContent = `${percentage}%`;
+        document.getElementById('results').style.display = 'block';
+        
+        // Desplazarse a los resultados
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
